@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -38,6 +39,7 @@ class Voice {
 
   Future<void> init() async {
     await _tts.awaitSpeakCompletion(true);
+    if (Platform.isIOS) await _tts.setSharedInstance(true);
     _tts.setStartHandler(() => speaking.value = true);
     _tts.setCompletionHandler(() => speaking.value = false);
     _tts.setCancelHandler(() => speaking.value = false);
@@ -76,9 +78,14 @@ class Voice {
         want;
   }
 
-  /// Android TTS: rate 0.5 is natural speed.
+  /// Rate 0.5 is natural speed on Android and iOS.
   Future<void> say(String text, {double? speed}) async {
     await _tts.stop();
+    // Speech recognition changes the audio session; without this iOS can play through the earpiece.
+    if (Platform.isIOS) {
+      await _tts.setIosAudioCategory(IosTextToSpeechAudioCategory.playAndRecord,
+          [IosTextToSpeechAudioCategoryOptions.defaultToSpeaker, IosTextToSpeechAudioCategoryOptions.allowBluetooth]);
+    }
     await _tts.setSpeechRate((0.5 * (speed ?? Store.i.speed)).clamp(0.1, 1.0));
     await _tts.speak(text);
   }
@@ -213,7 +220,22 @@ class CallAlarm {
       tz.setLocalLocation(tz.getLocation((await FlutterTimezone.getLocalTimezone()).identifier));
     } catch (_) {}
     await plugin.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('@drawable/ic_notification')),
+      settings: InitializationSettings(
+        android: const AndroidInitializationSettings('@drawable/ic_notification'),
+        iOS: DarwinInitializationSettings(
+          // Asked later by requestPermissions, like on Android.
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+          notificationCategories: [
+            DarwinNotificationCategory('call', actions: [
+              DarwinNotificationAction.plain('decline', tr('Ablehnen', 'Decline')),
+              DarwinNotificationAction.plain('answer', tr('Annehmen', 'Answer'),
+                  options: {DarwinNotificationActionOption.foreground}),
+            ]),
+          ],
+        ),
+      ),
       onDidReceiveNotificationResponse: (r) {
         if (r.actionId == 'decline') return;
         onTap?.call(r.actionId == 'answer');
@@ -224,6 +246,9 @@ class CallAlarm {
   }
 
   Future<void> requestPermissions() async {
+    await plugin
+        .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+        ?.requestPermissions(alert: true, sound: true);
     await _android?.requestNotificationsPermission();
     if (!(await _android?.canScheduleExactNotifications() ?? true)) {
       await _android?.requestExactAlarmsPermission();
@@ -232,6 +257,7 @@ class CallAlarm {
   }
 
   NotificationDetails get _details => NotificationDetails(
+        iOS: const DarwinNotificationDetails(categoryIdentifier: 'call', presentSound: true),
         android: AndroidNotificationDetails(
           'anruf_call_v1',
           tr('Täglicher Anruf', 'Daily call'),

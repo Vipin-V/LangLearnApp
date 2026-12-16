@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -111,8 +113,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ] else
               Text(
-                  tr('Keine deutsche Stimme gefunden: Installiere in den Android-Einstellungen unter „Sprachausgabe“ Deutsch.',
-                      'No Japanese voice found: install Japanese under “Text-to-speech” in Android settings.'),
+                  Platform.isIOS
+                      ? tr('Keine deutsche Stimme gefunden: Lade sie unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen.',
+                          'No Japanese voice found: download one under Settings → Accessibility → Spoken Content → Voices.')
+                      : tr('Keine deutsche Stimme gefunden: Installiere in den Android-Einstellungen unter „Sprachausgabe“ Deutsch.',
+                          'No Japanese voice found: install Japanese under “Text-to-speech” in Android settings.'),
                   style: TextStyle(color: C.accent, fontSize: 13)),
             const SizedBox(height: 8),
             Row(children: [
