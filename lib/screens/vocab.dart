@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data.dart';
+import '../japanese.dart';
+import '../lang.dart';
 import '../models.dart';
 import '../services.dart';
 import '../ui.dart';
@@ -13,22 +15,33 @@ class VocabScreen extends StatefulWidget {
 
 class _VocabScreenState extends State<VocabScreen> {
   String _q = '';
-  String _filter = 'Alle'; // Alle | Gelernt | Neu | A1..C1
+  String _filter = 'all'; // all | learned | new | a level
   String? _topic;
 
-  static const _filters = ['Alle', 'Gelernt', 'Neu', 'A1', 'A2', 'B1', 'B2', 'C1'];
+  bool _matches(VocabEntry v) {
+    final q = _q.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    if (v.en.toLowerCase().contains(q)) return true;
+    if (lang == Lang.ja) {
+      // Japanese can be searched by kanji, kana or romaji.
+      final kana = jaNorm(q);
+      return v.de.contains(q) ||
+          (kana.isNotEmpty && jaNorm(v.kana).contains(kana)) ||
+          romaji(v.kana).replaceAll(' ', '').contains(q.replaceAll(' ', ''));
+    }
+    final de = Verifier.norm(_q);
+    return de.isNotEmpty && Verifier.norm(v.de).contains(de);
+  }
 
   List<VocabEntry> _items() {
-    final q = Verifier.norm(_q);
     return Content.i.vocab.where((v) {
       final st = Store.i.words[v.id];
       final learned = st?.learned ?? false;
-      if (_filter == 'Gelernt' && !learned) return false;
-      if (_filter == 'Neu' && learned) return false;
+      if (_filter == 'learned' && !learned) return false;
+      if (_filter == 'new' && learned) return false;
       if (_filter.length == 2 && v.level != _filter) return false;
       if (_topic != null && v.topic != _topic) return false;
-      if (q.isNotEmpty && !Verifier.norm(v.de).contains(q) && !v.en.toLowerCase().contains(_q.toLowerCase())) return false;
-      return true;
+      return _matches(v);
     }).toList();
   }
 
@@ -42,31 +55,39 @@ class _VocabScreenState extends State<VocabScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Wörterbuch', style: Theme.of(context).textTheme.headlineLarge),
+                Text(tr('Wörterbuch', 'Dictionary'), style: Theme.of(context).textTheme.headlineLarge),
                 const SizedBox(height: 4),
-                Text('${Store.i.learnedCount()} von $total Kernwörtern gelernt', style: const TextStyle(color: C.muted)),
+                Text(tr('${Store.i.learnedCount()} von $total Kernwörtern gelernt', '${Store.i.learnedCount()} of $total core words learned'), style: const TextStyle(color: C.muted)),
                 const SizedBox(height: 8),
                 Bar(total == 0 ? 0 : Store.i.learnedCount() / total, color: C.blue, height: 6),
                 const SizedBox(height: 14),
                 TextField(
                   onChanged: (v) => setState(() => _q = v),
-                  decoration: const InputDecoration(hintText: 'Suchen: Deutsch oder Englisch', prefixIcon: Icon(Icons.search), isDense: true),
+                  decoration: InputDecoration(
+                      hintText: tr('Suchen: Deutsch oder Englisch', 'Search: 日本語, romaji or English'),
+                      prefixIcon: const Icon(Icons.search),
+                      isDense: true),
                 ),
               ]),
             ),
             SizedBox(
               height: 52,
               child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), children: [
-                for (final f in _filters)
+                for (final (f, label) in [
+                  ('all', tr('Alle', 'All')),
+                  ('learned', tr('Gelernt', 'Learned')),
+                  ('new', tr('Neu', 'New')),
+                  for (final l in lang.vocabLevels) (l, l),
+                ])
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(label: Text(f), selected: _filter == f, onSelected: (_) => setState(() => _filter = f)),
+                    child: ChoiceChip(label: Text(label), selected: _filter == f, onSelected: (_) => setState(() => _filter = f)),
                   ),
                 Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ActionChip(
                     avatar: const Icon(Icons.category_outlined, size: 16),
-                    label: Text(_topic == null ? 'Thema' : topicLabels[_topic] ?? _topic!),
+                    label: Text(_topic == null ? tr('Thema', 'Topic') : topicNames[_topic] ?? _topic!),
                     onPressed: _pickTopic,
                   ),
                 ),
@@ -74,9 +95,9 @@ class _VocabScreenState extends State<VocabScreen> {
             ),
             Expanded(
               child: total == 0
-                  ? const Center(child: Padding(padding: EdgeInsets.all(32), child: Text('Die Wortliste wird noch geladen.', style: TextStyle(color: C.muted))))
+                  ? Center(child: Padding(padding: const EdgeInsets.all(32), child: Text(tr('Die Wortliste wird noch geladen.', 'The word list is still loading.'), style: const TextStyle(color: C.muted))))
                   : items.isEmpty
-                      ? const Center(child: Text('Keine Treffer', style: TextStyle(color: C.muted)))
+                      ? Center(child: Text(tr('Keine Treffer', 'No matches'), style: const TextStyle(color: C.muted)))
                       : ListView.builder(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                           itemCount: items.length,
@@ -91,11 +112,11 @@ class _VocabScreenState extends State<VocabScreen> {
         context: context,
         backgroundColor: C.surface,
         builder: (c) => ListView(shrinkWrap: true, padding: const EdgeInsets.symmetric(vertical: 12), children: [
-          ListTile(title: const Text('Alle Themen'), onTap: () {
+          ListTile(title: Text(tr('Alle Themen', 'All topics')), onTap: () {
             setState(() => _topic = null);
             Navigator.pop(c);
           }),
-          for (final e in topicLabels.entries)
+          for (final e in topicNames.entries)
             ListTile(
               title: Text(e.value),
               trailing: Text('${Content.i.vocab.where((v) => v.topic == e.key).length}', style: const TextStyle(color: C.muted)),
@@ -133,22 +154,23 @@ class _WordTileState extends State<WordTile> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Flexible(child: Text(v.de, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600))),
+                  Flexible(child: Text(v.de, locale: lang.locale, style: TextStyle(fontSize: lang == Lang.ja ? 21 : 17, fontWeight: FontWeight.w600))),
                   const SizedBox(width: 8),
                   LevelChip(v.level, small: true),
                 ]),
                 const SizedBox(height: 2),
-                if (v.ipa.isNotEmpty) Text('/${v.ipa}/', style: const TextStyle(color: C.amber, fontSize: 13)),
+                if (v.ipa.isNotEmpty)
+                  Text(lang == Lang.ja ? v.ipa : '/${v.ipa}/', locale: lang.locale, style: TextStyle(color: C.accent, fontSize: 13)),
                 Text(v.en, style: const TextStyle(color: C.muted)),
               ]),
             ),
             IconButton(
-              tooltip: 'Aussprache',
-              icon: const Icon(Icons.volume_up, color: C.amber),
+              tooltip: tr('Aussprache', 'Pronunciation'),
+              icon: Icon(Icons.volume_up, color: C.accent),
               onPressed: () => Voice.i.say(v.spoken),
             ),
             IconButton(
-              tooltip: learned ? 'Gelernt' : 'Als gelernt markieren',
+              tooltip: learned ? tr('Gelernt', 'Learned') : tr('Als gelernt markieren', 'Mark as learned'),
               icon: Icon(learned ? Icons.check_circle : Icons.radio_button_unchecked, color: learned ? C.green : C.muted),
               onPressed: () => Store.i.toggleLearned(v.id),
             ),
@@ -159,13 +181,13 @@ class _WordTileState extends State<WordTile> {
               style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
               onPressed: () => setState(() => _open = !_open),
               icon: Icon(_open ? Icons.expand_less : Icons.format_quote, size: 18),
-              label: Text(_open ? 'Beispiele ausblenden' : 'Beispiele zeigen'),
+              label: Text(_open ? tr('Beispiele ausblenden', 'Hide examples') : tr('Beispiele zeigen', 'Show examples')),
             ),
             const Spacer(),
             if (st != null && (st.seen > 0 || st.spoken > 0))
               Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: Text('gehört ${st.seen}× · gesagt ${st.spoken}×', style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                child: Text(tr('gehört ${st.seen}× · gesagt ${st.spoken}×', 'heard ${st.seen}× · said ${st.spoken}×'), style: const TextStyle(color: C.muted, fontSize: 11.5)),
               ),
           ]),
           if (_open)
@@ -175,7 +197,8 @@ class _WordTileState extends State<WordTile> {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(e.de, style: const TextStyle(fontSize: 15, height: 1.3)),
+                      Text(e.de, locale: lang.locale, style: TextStyle(fontSize: lang == Lang.ja ? 17 : 15, height: 1.3)),
+                      ...readingLines(e.de, size: 12.5),
                       Text(e.en, style: const TextStyle(color: C.muted, fontSize: 13)),
                     ]),
                   ),

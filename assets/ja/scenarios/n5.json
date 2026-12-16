@@ -1,0 +1,1178 @@
+[
+ {
+  "id": "n5_cafe",
+  "level": "N5",
+  "category": "shopping",
+  "title": [
+   "カフェで",
+   "At a café"
+  ],
+  "role": "Yuki plays a café server.",
+  "turns": [
+   {
+    "caller": [
+     "いらっしゃいませ。ご注文は？",
+     "いらっしゃいませ。ごちゅうもん は？",
+     "Welcome. Your order?"
+    ],
+    "hint": "Order a coffee.",
+    "answer": [
+     "コーヒーをください。",
+     "コーヒー を ください。",
+     "A coffee, please."
+    ],
+    "reaction": [
+     "はい、コーヒーですね。",
+     "はい、コーヒー です ね。",
+     "Sure, one coffee."
+    ],
+    "tip": "「Xをください」 is the easiest way to ask for something."
+   },
+   {
+    "caller": [
+     "ホットですか、アイスですか。",
+     "ホット です か、アイス です か。",
+     "Hot or iced?"
+    ],
+    "hint": "Say you would like it hot.",
+    "answer": [
+     "ホットでお願いします。",
+     "ホット で おねがいします。",
+     "Hot, please."
+    ],
+    "reaction": [
+     "かしこまりました。",
+     "かしこまりました。",
+     "Certainly."
+    ],
+    "tip": "「Xでお願いします」 picks one of the options offered."
+   },
+   {
+    "caller": [
+     "ほかに何かいかがですか。",
+     "ほか に なにか いかが です か。",
+     "Would you like anything else?"
+    ],
+    "hint": "Say no, that is all.",
+    "answer": [
+     "いいえ、大丈夫です。",
+     "いいえ、だいじょうぶ です。",
+     "No, that's all."
+    ],
+    "reaction": [
+     "分かりました。",
+     "わかりました。",
+     "All right."
+    ],
+    "tip": "大丈夫です politely means \"no thanks\"."
+   },
+   {
+    "caller": [
+     "四百円です。",
+     "よんひゃくえん です。",
+     "That's 400 yen."
+    ],
+    "hint": "Say you will pay by card.",
+    "answer": [
+     "カードで払います。",
+     "カード で はらいます。",
+     "I'll pay by card."
+    ],
+    "reaction": [
+     "ありがとうございました。",
+     "ありがとうございました。",
+     "Thank you very much."
+    ],
+    "tip": "で marks the means: カードで = by card."
+   }
+  ],
+  "intro": [
+   "今日はカフェで注文しましょう。私は店員です。",
+   "きょう は カフェ で ちゅうもん しましょう。わたし は てんいん です。",
+   "Let's order at a café today. I'm the server."
+  ],
+  "outro": [
+   "よくできました。これでカフェは大丈夫ですね。",
+   "よく できました。これ で カフェ は だいじょうぶ です ね。",
+   "Well done. You're ready for any café now."
+  ]
+ },
+ {
+  "id": "n5_introduce",
+  "level": "N5",
+  "category": "social",
+  "title": [
+   "自己紹介",
+   "Introducing yourself"
+  ],
+  "role": "Yuki plays a new neighbour you are meeting.",
+  "turns": [
+   {
+    "caller": [
+     "はじめまして。ゆきです。お名前は何ですか。",
+     "はじめまして。ゆき です。おなまえ は なん です か。",
+     "Nice to meet you. I'm Yuki. What's your name?"
+    ],
+    "hint": "Say nice to meet you, give your name, then よろしくお願いします.",
+    "answer": [
+     "はじめまして。アンナです。よろしくお願いします。",
+     "はじめまして。アンナ です。よろしく おねがいします。",
+     "Nice to meet you. I'm Anna. Pleased to meet you."
+    ],
+    "reaction": [
+     "いい名前ですね。",
+     "いい なまえ です ね。",
+     "That's a nice name."
+    ],
+    "tip": "Introductions end with よろしくお願いします. Put your own name before です."
+   },
+   {
+    "caller": [
+     "お国はどちらですか。",
+     "おくに は どちら です か。",
+     "Which country are you from?"
+    ],
+    "hint": "Say you are from Germany.",
+    "answer": [
+     "ドイツから来ました。",
+     "ドイツ から きました。",
+     "I'm from Germany."
+    ],
+    "reaction": [
+     "ドイツですか。いいですね。",
+     "ドイツ です か。いい です ね。",
+     "Germany? How nice."
+    ],
+    "tip": "から来ました = \"came from\"."
+   },
+   {
+    "caller": [
+     "お仕事は何ですか。",
+     "おしごと は なん です か。",
+     "What do you do?"
+    ],
+    "hint": "Say you are a student.",
+    "answer": [
+     "学生です。",
+     "がくせい です。",
+     "I'm a student."
+    ],
+    "reaction": [
+     "そうですか。勉強は大変ですか。",
+     "そう です か。べんきょう は たいへん です か。",
+     "I see. Is studying hard?"
+    ],
+    "tip": "No \"a\" or \"the\" in Japanese: just 学生です."
+   },
+   {
+    "caller": [
+     "日本語は難しいですか。",
+     "にほんご は むずかしい です か。",
+     "Is Japanese difficult?"
+    ],
+    "hint": "Say it is a little difficult but fun.",
+    "answer": [
+     "少し難しいですが、楽しいです。",
+     "すこし むずかしい です が、たのしい です。",
+     "A bit difficult, but fun."
+    ],
+    "reaction": [
+     "その気持ちで大丈夫です。",
+     "その きもち で だいじょうぶ です。",
+     "That's the right spirit."
+    ],
+    "tip": "が joins two sentences with \"but\"."
+   }
+  ],
+  "intro": [
+   "今日は自己紹介の練習です。",
+   "きょう は じこしょうかい の れんしゅう です。",
+   "Today we practise introductions."
+  ],
+  "outro": [
+   "自己紹介、とても上手でした。",
+   "じこしょうかい、とても じょうず でした。",
+   "That was a lovely introduction."
+  ]
+ },
+ {
+  "id": "n5_way",
+  "level": "N5",
+  "category": "travel",
+  "title": [
+   "道を聞く",
+   "Asking the way"
+  ],
+  "role": "Yuki plays a passer-by in the street.",
+  "turns": [
+   {
+    "caller": [
+     "はい、何ですか。",
+     "はい、なん です か。",
+     "Yes, what is it?"
+    ],
+    "hint": "Excuse yourself and ask where the station is.",
+    "answer": [
+     "すみません、駅はどこですか。",
+     "すみません、えき は どこ です か。",
+     "Excuse me, where is the station?"
+    ],
+    "reaction": [
+     "駅ですね。まっすぐ行ってください。",
+     "えき です ね。まっすぐ いって ください。",
+     "The station? Go straight ahead."
+    ],
+    "tip": "「Xはどこですか」 asks where X is."
+   },
+   {
+    "caller": [
+     "銀行の角を右に曲がります。分かりますか。",
+     "ぎんこう の かど を みぎ に まがります。わかります か。",
+     "You turn right at the bank corner. Do you follow?"
+    ],
+    "hint": "Repeat: right at the bank, yes?",
+    "answer": [
+     "銀行の角を右ですね。",
+     "ぎんこう の かど を みぎ です ね。",
+     "Right at the bank, then."
+    ],
+    "reaction": [
+     "はい、そうです。",
+     "はい、そう です。",
+     "Yes, that's it."
+    ],
+    "tip": "Repeating with ですね confirms you understood."
+   },
+   {
+    "caller": [
+     "ほかに質問はありますか。",
+     "ほか に しつもん は あります か。",
+     "Any other questions?"
+    ],
+    "hint": "Ask whether it is far.",
+    "answer": [
+     "ここから遠いですか。",
+     "ここ から とおい です か。",
+     "Is it far from here?"
+    ],
+    "reaction": [
+     "いいえ、五分ぐらいです。",
+     "いいえ、ごふん ぐらい です。",
+     "No, about five minutes."
+    ],
+    "tip": "ぐらい means \"about\"."
+   },
+   {
+    "caller": [
+     "歩いて行きますか。",
+     "あるいて いきます か。",
+     "Are you going on foot?"
+    ],
+    "hint": "Say yes and thank them.",
+    "answer": [
+     "はい、歩きます。ありがとうございます。",
+     "はい、あるきます。ありがとうございます。",
+     "Yes, I'll walk. Thank you."
+    ],
+    "reaction": [
+     "どういたしまして。気をつけて。",
+     "どういたしまして。き を つけて。",
+     "You're welcome. Take care."
+    ],
+    "tip": "どういたしまして answers a thank-you."
+   }
+  ],
+  "intro": [
+   "道を聞く練習をしましょう。あなたは駅を探しています。",
+   "みち を きく れんしゅう を しましょう。あなた は えき を さがして います。",
+   "Let's practise asking the way. You are looking for the station."
+  ],
+  "outro": [
+   "これで道に迷いませんね。",
+   "これ で みち に まよいません ね。",
+   "Now you won't get lost."
+  ]
+ },
+ {
+  "id": "n5_konbini",
+  "level": "N5",
+  "category": "shopping",
+  "title": [
+   "コンビニで",
+   "At the convenience store"
+  ],
+  "role": "Yuki plays a shop assistant.",
+  "turns": [
+   {
+    "caller": [
+     "いらっしゃいませ。お弁当は温めますか。",
+     "いらっしゃいませ。おべんとう は あたためます か。",
+     "Welcome. Shall I heat the lunch box?"
+    ],
+    "hint": "Say yes, please.",
+    "answer": [
+     "はい、お願いします。",
+     "はい、おねがいします。",
+     "Yes, please."
+    ],
+    "reaction": [
+     "少々お待ちください。",
+     "しょうしょう おまち ください。",
+     "One moment, please."
+    ],
+    "tip": "温めます means to warm up: you'll hear it daily."
+   },
+   {
+    "caller": [
+     "袋は要りますか。",
+     "ふくろ は いります か。",
+     "Do you need a bag?"
+    ],
+    "hint": "Say you don't need one.",
+    "answer": [
+     "いいえ、要りません。",
+     "いいえ、いりません。",
+     "No, I don't need one."
+    ],
+    "reaction": [
+     "かしこまりました。",
+     "かしこまりました。",
+     "Certainly."
+    ],
+    "tip": "要りません = I don't need it."
+   },
+   {
+    "caller": [
+     "お箸はお付けしますか。",
+     "おはし は おつけします か。",
+     "Shall I add chopsticks?"
+    ],
+    "hint": "Ask for one pair.",
+    "answer": [
+     "一膳お願いします。",
+     "いちぜん おねがいします。",
+     "One pair, please."
+    ],
+    "reaction": [
+     "はい、どうぞ。",
+     "はい、どうぞ。",
+     "Here you are."
+    ],
+    "tip": "Chopsticks are counted with 膳."
+   },
+   {
+    "caller": [
+     "全部で六百円です。",
+     "ぜんぶ で ろっぴゃくえん です。",
+     "That's 600 yen altogether."
+    ],
+    "hint": "Give the money: here you are.",
+    "answer": [
+     "はい、千円でお願いします。",
+     "はい、せんえん で おねがいします。",
+     "Here, out of 1000 yen, please."
+    ],
+    "reaction": [
+     "四百円のお返しです。",
+     "よんひゃくえん の おかえし です。",
+     "Here's 400 yen change."
+    ],
+    "tip": "お返し is the change handed back."
+   }
+  ],
+  "intro": [
+   "コンビニで買い物をしましょう。",
+   "コンビニ で かいもの を しましょう。",
+   "Let's shop at a convenience store."
+  ],
+  "outro": [
+   "完璧です。コンビニはもう怖くないですね。",
+   "かんぺき です。コンビニ は もう こわくない です ね。",
+   "Perfect. Convenience stores aren't scary any more."
+  ]
+ },
+ {
+  "id": "n5_restaurant",
+  "level": "N5",
+  "category": "shopping",
+  "title": [
+   "レストランで",
+   "At a restaurant"
+  ],
+  "role": "Yuki plays a waiter at a ramen shop.",
+  "turns": [
+   {
+    "caller": [
+     "いらっしゃいませ。何名様ですか。",
+     "いらっしゃいませ。なんめいさま です か。",
+     "Welcome. How many people?"
+    ],
+    "hint": "Say two people.",
+    "answer": [
+     "二人です。",
+     "ふたり です。",
+     "Two."
+    ],
+    "reaction": [
+     "こちらへどうぞ。",
+     "こちら へ どうぞ。",
+     "This way, please."
+    ],
+    "tip": "一人 ひとり, 二人 ふたり, then 三人 さんにん."
+   },
+   {
+    "caller": [
+     "ご注文は何にしますか。",
+     "ごちゅうもん は なに に します か。",
+     "What will you have?"
+    ],
+    "hint": "Order two bowls of ramen.",
+    "answer": [
+     "ラーメンを二つください。",
+     "ラーメン を ふたつ ください。",
+     "Two ramen, please."
+    ],
+    "reaction": [
+     "はい、ラーメン二つですね。",
+     "はい、ラーメン ふたつ です ね。",
+     "Right, two ramen."
+    ],
+    "tip": "一つ ひとつ, 二つ ふたつ count most things."
+   },
+   {
+    "caller": [
+     "お味はいかがですか。",
+     "おあじ は いかが です か。",
+     "How does it taste?"
+    ],
+    "hint": "Say it is very tasty.",
+    "answer": [
+     "とてもおいしいです。",
+     "とても おいしい です。",
+     "It's very tasty."
+    ],
+    "reaction": [
+     "よかったです。",
+     "よかった です。",
+     "I'm glad."
+    ],
+    "tip": "とても goes before the adjective."
+   },
+   {
+    "caller": [
+     "ほかにご注文はありますか。",
+     "ほか に ごちゅうもん は あります か。",
+     "Anything else?"
+    ],
+    "hint": "Ask for the bill.",
+    "answer": [
+     "お会計をお願いします。",
+     "おかいけい を おねがいします。",
+     "The bill, please."
+    ],
+    "reaction": [
+     "かしこまりました。ありがとうございます。",
+     "かしこまりました。ありがとうございます。",
+     "Certainly. Thank you."
+    ],
+    "tip": "お会計 is the bill."
+   }
+  ],
+  "intro": [
+   "今日はラーメン屋です。お腹はすきましたか。",
+   "きょう は ラーメンや です。おなか は すきました か。",
+   "Today it's a ramen shop. Are you hungry?"
+  ],
+  "outro": [
+   "ごちそうさまでした。よくできました。",
+   "ごちそうさまでした。よく できました。",
+   "Thanks for the meal. Well done."
+  ]
+ },
+ {
+  "id": "n5_weekend",
+  "level": "N5",
+  "category": "social",
+  "title": [
+   "週末の予定",
+   "Weekend plans"
+  ],
+  "role": "Yuki is your friend on the phone.",
+  "turns": [
+   {
+    "caller": [
+     "もしもし、週末は暇ですか。",
+     "もしもし、しゅうまつ は ひま です か。",
+     "Hello! Are you free at the weekend?"
+    ],
+    "hint": "Say you are free on Saturday.",
+    "answer": [
+     "土曜日は暇です。",
+     "どようび は ひま です。",
+     "I'm free on Saturday."
+    ],
+    "reaction": [
+     "よかった。私も暇です。",
+     "よかった。わたし も ひま です。",
+     "Great, so am I."
+    ],
+    "tip": "は sets the topic: \"as for Saturday\"."
+   },
+   {
+    "caller": [
+     "一緒に映画を見ませんか。",
+     "いっしょ に えいが を みません か。",
+     "Shall we see a film together?"
+    ],
+    "hint": "Accept happily.",
+    "answer": [
+     "いいですね。見ましょう。",
+     "いい です ね。みましょう。",
+     "Sounds good. Let's watch one."
+    ],
+    "reaction": [
+     "やった！楽しみです。",
+     "やった！たのしみ です。",
+     "Yay! I'm looking forward to it."
+    ],
+    "tip": "ませんか invites; ましょう agrees."
+   },
+   {
+    "caller": [
+     "何時に会いましょうか。",
+     "なんじ に あいましょう か。",
+     "What time shall we meet?"
+    ],
+    "hint": "Suggest two o'clock.",
+    "answer": [
+     "二時はどうですか。",
+     "にじ は どう です か。",
+     "How about two o'clock?"
+    ],
+    "reaction": [
+     "二時ですね。大丈夫です。",
+     "にじ です ね。だいじょうぶ です。",
+     "Two o'clock. That works."
+    ],
+    "tip": "「Xはどうですか」 makes a suggestion."
+   },
+   {
+    "caller": [
+     "どこで会いますか。",
+     "どこ で あいます か。",
+     "Where shall we meet?"
+    ],
+    "hint": "Say in front of the station.",
+    "answer": [
+     "駅の前で会いましょう。",
+     "えき の まえ で あいましょう。",
+     "Let's meet in front of the station."
+    ],
+    "reaction": [
+     "分かりました。じゃあ、土曜日に。",
+     "わかりました。じゃあ、どようび に。",
+     "Got it. See you Saturday."
+    ],
+    "tip": "で marks where something happens."
+   }
+  ],
+  "intro": [
+   "週末の話をしましょう。友達どうしで話します。",
+   "しゅうまつ の はなし を しましょう。ともだちどうし で はなします。",
+   "Let's talk about the weekend, as friends."
+  ],
+  "outro": [
+   "約束が上手にできましたね。",
+   "やくそく が じょうず に できました ね。",
+   "You arranged that beautifully."
+  ]
+ },
+ {
+  "id": "n5_doctor",
+  "level": "N5",
+  "category": "medical",
+  "title": [
+   "風邪を引いた",
+   "I have a cold"
+  ],
+  "role": "Yuki plays a doctor.",
+  "turns": [
+   {
+    "caller": [
+     "今日はどうしましたか。",
+     "きょう は どう しました か。",
+     "What brings you in today?"
+    ],
+    "hint": "Say you have a headache.",
+    "answer": [
+     "頭が痛いです。",
+     "あたま が いたい です。",
+     "I have a headache."
+    ],
+    "reaction": [
+     "それは大変ですね。",
+     "それ は たいへん です ね。",
+     "That's rough."
+    ],
+    "tip": "「body part が痛いです」 says where it hurts."
+   },
+   {
+    "caller": [
+     "熱はありますか。",
+     "ねつ は あります か。",
+     "Do you have a fever?"
+    ],
+    "hint": "Say yes, a little.",
+    "answer": [
+     "はい、少しあります。",
+     "はい、すこし あります。",
+     "Yes, a little."
+    ],
+    "reaction": [
+     "じゃあ、風邪ですね。",
+     "じゃあ、かぜ です ね。",
+     "Then it's a cold."
+    ],
+    "tip": "少し = a little."
+   },
+   {
+    "caller": [
+     "いつからですか。",
+     "いつ から です か。",
+     "Since when?"
+    ],
+    "hint": "Say since yesterday.",
+    "answer": [
+     "昨日からです。",
+     "きのう から です。",
+     "Since yesterday."
+    ],
+    "reaction": [
+     "分かりました。薬を出します。",
+     "わかりました。くすり を だします。",
+     "I see. I'll prescribe something."
+    ],
+    "tip": "から also means \"since\"."
+   },
+   {
+    "caller": [
+     "今日はゆっくり休んでください。",
+     "きょう は ゆっくり やすんで ください。",
+     "Please rest well today."
+    ],
+    "hint": "Agree and thank the doctor.",
+    "answer": [
+     "はい、ありがとうございます。",
+     "はい、ありがとうございます。",
+     "Yes, thank you."
+    ],
+    "reaction": [
+     "お大事に。",
+     "おだいじ に。",
+     "Get well soon."
+    ],
+    "tip": "Staff say お大事に to patients."
+   }
+  ],
+  "intro": [
+   "今日は病院です。私は医者です。",
+   "きょう は びょういん です。わたし は いしゃ です。",
+   "Today we're at the hospital. I'm the doctor."
+  ],
+  "outro": [
+   "症状の説明がよくできました。",
+   "しょうじょう の せつめい が よく できました。",
+   "You described your symptoms well."
+  ]
+ },
+ {
+  "id": "n5_clothes",
+  "level": "N5",
+  "category": "shopping",
+  "title": [
+   "服を買う",
+   "Buying clothes"
+  ],
+  "role": "Yuki plays a clothes shop assistant.",
+  "turns": [
+   {
+    "caller": [
+     "何をお探しですか。",
+     "なに を おさがし です か。",
+     "What are you looking for?"
+    ],
+    "hint": "Say you are looking for a red bag.",
+    "answer": [
+     "赤い鞄を探しています。",
+     "あかい かばん を さがして います。",
+     "I'm looking for a red bag."
+    ],
+    "reaction": [
+     "赤い鞄はこちらです。",
+     "あかい かばん は こちら です。",
+     "The red bags are here."
+    ],
+    "tip": "ています shows something in progress."
+   },
+   {
+    "caller": [
+     "こちらはいかがですか。",
+     "こちら は いかが です か。",
+     "How about this one?"
+    ],
+    "hint": "Ask the price.",
+    "answer": [
+     "これはいくらですか。",
+     "これ は いくら です か。",
+     "How much is this?"
+    ],
+    "reaction": [
+     "三千円です。",
+     "さんぜんえん です。",
+     "It's 3000 yen."
+    ],
+    "tip": "いくら asks \"how much\"."
+   },
+   {
+    "caller": [
+     "どうしますか。",
+     "どう します か。",
+     "What would you like to do?"
+    ],
+    "hint": "Say it is a bit expensive.",
+    "answer": [
+     "ちょっと高いです。",
+     "ちょっと たかい です。",
+     "It's a bit expensive."
+    ],
+    "reaction": [
+     "では、こちらは二千円です。",
+     "では、こちら は にせんえん です。",
+     "Then this one is 2000 yen."
+    ],
+    "tip": "ちょっと softens a complaint."
+   },
+   {
+    "caller": [
+     "いかがでしょうか。",
+     "いかが でしょう か。",
+     "What do you think?"
+    ],
+    "hint": "Say you will take it.",
+    "answer": [
+     "じゃあ、これをください。",
+     "じゃあ、これ を ください。",
+     "Then I'll take this."
+    ],
+    "reaction": [
+     "ありがとうございます。",
+     "ありがとうございます。",
+     "Thank you."
+    ],
+    "tip": "これをください = I'll have this one."
+   }
+  ],
+  "intro": [
+   "デパートで服を見ましょう。",
+   "デパート で ふく を みましょう。",
+   "Let's look at clothes in a department store."
+  ],
+  "outro": [
+   "買い物上手ですね。",
+   "かいもの じょうず です ね。",
+   "You're a skilled shopper."
+  ]
+ },
+ {
+  "id": "n5_family",
+  "level": "N5",
+  "category": "social",
+  "title": [
+   "家族の話",
+   "Talking about family"
+  ],
+  "role": "Yuki is a friend asking about your family.",
+  "turns": [
+   {
+    "caller": [
+     "家族は何人ですか。",
+     "かぞく は なんにん です か。",
+     "How many people are in your family?"
+    ],
+    "hint": "Say there are four.",
+    "answer": [
+     "四人です。",
+     "よにん です。",
+     "Four."
+    ],
+    "reaction": [
+     "いい家族ですね。",
+     "いい かぞく です ね。",
+     "A nice family."
+    ],
+    "tip": "四人 is read よにん, not よんにん."
+   },
+   {
+    "caller": [
+     "兄弟はいますか。",
+     "きょうだい は います か。",
+     "Do you have brothers or sisters?"
+    ],
+    "hint": "Say you have one younger sister.",
+    "answer": [
+     "妹が一人います。",
+     "いもうと が ひとり います。",
+     "I have one younger sister."
+    ],
+    "reaction": [
+     "妹さんですか。いいですね。",
+     "いもうとさん です か。いい です ね。",
+     "A younger sister? How nice."
+    ],
+    "tip": "いる is for people and animals."
+   },
+   {
+    "caller": [
+     "ご両親はどこに住んでいますか。",
+     "ごりょうしん は どこ に すんで います か。",
+     "Where do your parents live?"
+    ],
+    "hint": "Say they live in Berlin.",
+    "answer": [
+     "ベルリンに住んでいます。",
+     "ベルリン に すんで います。",
+     "They live in Berlin."
+    ],
+    "reaction": [
+     "ベルリン！行ってみたいです。",
+     "ベルリン！いって みたい です。",
+     "Berlin! I'd love to go."
+    ],
+    "tip": "に marks where someone lives."
+   },
+   {
+    "caller": [
+     "家族とよく話しますか。",
+     "かぞく と よく はなします か。",
+     "Do you talk with your family often?"
+    ],
+    "hint": "Say you call on Sundays.",
+    "answer": [
+     "日曜日に電話します。",
+     "にちようび に でんわ します。",
+     "I call on Sundays."
+    ],
+    "reaction": [
+     "それはいいですね。",
+     "それ は いい です ね。",
+     "That's lovely."
+    ],
+    "tip": "に marks the day something happens."
+   }
+  ],
+  "intro": [
+   "今日は家族の話をしましょう。",
+   "きょう は かぞく の はなし を しましょう。",
+   "Let's talk about family today."
+  ],
+  "outro": [
+   "家族の話、ありがとうございました。",
+   "かぞく の はなし、ありがとうございました。",
+   "Thanks for telling me about your family."
+  ]
+ },
+ {
+  "id": "n5_hobby",
+  "level": "N5",
+  "category": "social",
+  "title": [
+   "趣味の話",
+   "Hobbies"
+  ],
+  "role": "Yuki is a friend asking about hobbies.",
+  "turns": [
+   {
+    "caller": [
+     "趣味は何ですか。",
+     "しゅみ は なん です か。",
+     "What's your hobby?"
+    ],
+    "hint": "Say you like reading books.",
+    "answer": [
+     "本を読むのが好きです。",
+     "ほん を よむ の が すき です。",
+     "I like reading books."
+    ],
+    "reaction": [
+     "私も本が大好きです。",
+     "わたし も ほん が だいすき です。",
+     "I love books too."
+    ],
+    "tip": "Verb + のが好きです = like doing."
+   },
+   {
+    "caller": [
+     "どんな食べ物が好きですか。",
+     "どんな たべもの が すき です か。",
+     "What food do you like?"
+    ],
+    "hint": "Say you like sushi.",
+    "answer": [
+     "寿司が好きです。",
+     "すし が すき です。",
+     "I like sushi."
+    ],
+    "reaction": [
+     "おいしいですよね。",
+     "おいしい です よ ね。",
+     "It's so good, isn't it?"
+    ],
+    "tip": "が marks the thing you like."
+   },
+   {
+    "caller": [
+     "スポーツはしますか。",
+     "スポーツ は します か。",
+     "Do you do sport?"
+    ],
+    "hint": "Say you sometimes swim.",
+    "answer": [
+     "時々泳ぎます。",
+     "ときどき およぎます。",
+     "I swim sometimes."
+    ],
+    "reaction": [
+     "水泳は体にいいですね。",
+     "すいえい は からだ に いい です ね。",
+     "Swimming is good for you."
+    ],
+    "tip": "時々 = sometimes."
+   },
+   {
+    "caller": [
+     "日本で何をしたいですか。",
+     "にほん で なに を したい です か。",
+     "What would you like to do in Japan?"
+    ],
+    "hint": "Say you want to see the cherry blossoms.",
+    "answer": [
+     "桜を見たいです。",
+     "さくら を みたい です。",
+     "I want to see the cherry blossoms."
+    ],
+    "reaction": [
+     "春に来てください。",
+     "はる に きて ください。",
+     "Come in spring."
+    ],
+    "tip": "Verb stem + たい = want to."
+   }
+  ],
+  "intro": [
+   "趣味について話しましょう。",
+   "しゅみ に ついて はなしましょう。",
+   "Let's talk about hobbies."
+  ],
+  "outro": [
+   "趣味の話は楽しいですね。",
+   "しゅみ の はなし は たのしい です ね。",
+   "Chatting about hobbies is fun."
+  ]
+ },
+ {
+  "id": "n5_hotel",
+  "level": "N5",
+  "category": "travel",
+  "title": [
+   "ホテルで",
+   "Checking in at a hotel"
+  ],
+  "role": "Yuki plays the hotel receptionist.",
+  "turns": [
+   {
+    "caller": [
+     "いらっしゃいませ。ご予約はありますか。",
+     "いらっしゃいませ。ごよやく は あります か。",
+     "Welcome. Do you have a booking?"
+    ],
+    "hint": "Say yes, you have a booking.",
+    "answer": [
+     "はい、予約しています。",
+     "はい、よやく して います。",
+     "Yes, I have a booking."
+    ],
+    "reaction": [
+     "ありがとうございます。",
+     "ありがとうございます。",
+     "Thank you."
+    ],
+    "tip": "予約しています = I have booked."
+   },
+   {
+    "caller": [
+     "お名前をお願いします。",
+     "おなまえ を おねがいします。",
+     "Your name, please."
+    ],
+    "hint": "Give your name.",
+    "answer": [
+     "ミュラーと申します。",
+     "ミュラー と もうします。",
+     "My name is Müller."
+    ],
+    "reaction": [
+     "ミュラー様ですね。",
+     "ミュラーさま です ね。",
+     "Mr. or Ms. Müller."
+    ],
+    "tip": "と申します is the polite \"my name is\"."
+   },
+   {
+    "caller": [
+     "何泊ですか。",
+     "なんぱく です か。",
+     "How many nights?"
+    ],
+    "hint": "Say two nights.",
+    "answer": [
+     "二泊です。",
+     "にはく です。",
+     "Two nights."
+    ],
+    "reaction": [
+     "かしこまりました。お部屋は三階です。",
+     "かしこまりました。おへや は さんがい です。",
+     "Certainly. Your room is on the third floor."
+    ],
+    "tip": "Nights are counted with 泊."
+   },
+   {
+    "caller": [
+     "ほかに何かございますか。",
+     "ほか に なにか ございます か。",
+     "Anything else?"
+    ],
+    "hint": "Ask what time breakfast is.",
+    "answer": [
+     "朝ご飯は何時からですか。",
+     "あさごはん は なんじ から です か。",
+     "What time does breakfast start?"
+    ],
+    "reaction": [
+     "七時からです。",
+     "しちじ から です。",
+     "From seven."
+    ],
+    "tip": "から = from."
+   }
+  ],
+  "intro": [
+   "ホテルのチェックインを練習しましょう。",
+   "ホテル の チェックイン を れんしゅう しましょう。",
+   "Let's practise a hotel check-in."
+  ],
+  "outro": [
+   "チェックイン、完璧でした。",
+   "チェックイン、かんぺき でした。",
+   "A flawless check-in."
+  ]
+ },
+ {
+  "id": "n5_classroom",
+  "level": "N5",
+  "category": "functions",
+  "title": [
+   "分からない時",
+   "When you don't understand"
+  ],
+  "role": "Yuki speaks quickly so you can practise asking again.",
+  "turns": [
+   {
+    "caller": [
+     "明日の午後、お時間はございますでしょうか。",
+     "あした の ごご、おじかん は ございます でしょう か。",
+     "Might you have time tomorrow afternoon?"
+    ],
+    "hint": "Ask them to say it once more.",
+    "answer": [
+     "すみません、もう一度お願いします。",
+     "すみません、もういちど おねがいします。",
+     "Sorry, once more please."
+    ],
+    "reaction": [
+     "はい。明日、暇ですか。",
+     "はい。あした、ひま です か。",
+     "Sure. Are you free tomorrow?"
+    ],
+    "tip": "This sentence rescues any conversation."
+   },
+   {
+    "caller": [
+     "それから、待ち合わせは改札でいいですか。",
+     "それから、まちあわせ は かいさつ で いい です か。",
+     "And is the ticket gate fine as a meeting place?"
+    ],
+    "hint": "Ask them to speak slowly.",
+    "answer": [
+     "ゆっくり話してください。",
+     "ゆっくり はなして ください。",
+     "Please speak slowly."
+    ],
+    "reaction": [
+     "ごめんなさい。ゆっくり話しますね。",
+     "ごめんなさい。ゆっくり はなします ね。",
+     "Sorry. I'll speak slowly."
+    ],
+    "tip": "てください makes a polite request."
+   },
+   {
+    "caller": [
+     "かいさつで会いましょう。",
+     "かいさつ で あいましょう。",
+     "Let's meet at the kaisatsu."
+    ],
+    "hint": "Ask what kaisatsu means.",
+    "answer": [
+     "かいさつは何ですか。",
+     "かいさつ は なん です か。",
+     "What is a kaisatsu?"
+    ],
+    "reaction": [
+     "駅で切符を通す所です。",
+     "えき で きっぷ を とおす ところ です。",
+     "It's where you put your ticket through at a station."
+    ],
+    "tip": "「Xは何ですか」 asks for a meaning."
+   },
+   {
+    "caller": [
+     "分かりましたか。",
+     "わかりました か。",
+     "Did you get it?"
+    ],
+    "hint": "Say you understand now.",
+    "answer": [
+     "はい、分かりました。",
+     "はい、わかりました。",
+     "Yes, I understand."
+    ],
+    "reaction": [
+     "よかったです。",
+     "よかった です。",
+     "Great."
+    ],
+    "tip": "分かりました = understood."
+   }
+  ],
+  "intro": [
+   "分からない時の言葉を練習しましょう。",
+   "わからない とき の ことば を れんしゅう しましょう。",
+   "Let's practise what to say when you don't understand."
+  ],
+  "outro": [
+   "もう聞き返すのは怖くないですね。",
+   "もう ききかえす の は こわくない です ね。",
+   "Asking again isn't scary any more."
+  ]
+ }
+]

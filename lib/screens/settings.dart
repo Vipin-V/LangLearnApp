@@ -3,6 +3,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../brain.dart';
 import '../data.dart';
+import '../lang.dart';
 import '../services.dart';
 import '../ui.dart';
 
@@ -39,15 +40,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final s = Store.i;
     return Scaffold(
-      appBar: AppBar(title: const Text('Einstellungen'), backgroundColor: C.bg),
+      appBar: AppBar(title: Text(tr('Einstellungen', 'Settings')), backgroundColor: C.bg),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 40), children: [
         // ── Daily call
-        const _Head('Täglicher Anruf'),
+        _Head(tr('Täglicher Anruf', 'Daily call')),
         CardBox(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(children: [
             SwitchListTile(
-              title: const Text('Lena ruft täglich an'),
+              title: Text(tr('Lena ruft täglich an', 'Yuki calls every day')),
               value: s.dailyCall,
               onChanged: (v) async {
                 s.update(() => s.dailyCall = v);
@@ -56,51 +57,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
             ListTile(
-              title: const Text('Uhrzeit'),
+              title: Text(tr('Uhrzeit', 'Time')),
               trailing: Text('${s.callHour.toString().padLeft(2, '0')}:${s.callMinute.toString().padLeft(2, '0')}',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: C.amber)),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: C.accent)),
               onTap: _time,
             ),
             ListTile(
-              title: const Text('Test-Anruf in 10 Sekunden'),
-              subtitle: const Text('Sperre das Handy, um den Klingelbildschirm zu sehen.'),
+              title: Text(tr('Test-Anruf in 10 Sekunden', 'Test call in 10 seconds')),
+              subtitle: Text(tr('Sperre das Handy, um den Klingelbildschirm zu sehen.', 'Lock the phone to see the ringing screen.')),
               trailing: const Icon(Icons.ring_volume),
               onTap: () async {
                 await CallAlarm.i.testRing();
-                _snack('Lena ruft in 10 Sekunden an…');
+                _snack(tr('Lena ruft in 10 Sekunden an…', 'Yuki will call in 10 seconds…'));
               },
             ),
             ListTile(
-              title: const Text('Berechtigungen prüfen'),
-              subtitle: const Text('Benachrichtigungen, exakte Wecker, Vollbild-Anruf, Mikrofon'),
+              title: Text(tr('Berechtigungen prüfen', 'Check permissions')),
+              subtitle: Text(tr('Benachrichtigungen, exakte Wecker, Vollbild-Anruf, Mikrofon', 'Notifications, exact alarms, full-screen call, microphone')),
               trailing: const Icon(Icons.verified_user_outlined),
               onTap: () async {
                 await CallAlarm.i.requestPermissions();
                 await Permission.microphone.request();
                 await CallAlarm.i.schedule();
-                _snack('Erledigt. Fehlende Rechte bitte in den Systemeinstellungen erlauben.');
+                _snack(tr('Erledigt. Fehlende Rechte bitte in den Systemeinstellungen erlauben.', 'Done. Allow any missing permissions in system settings.'));
               },
             ),
           ]),
         ),
         // ── Voice
-        const _Head('Stimme & Tempo'),
+        _Head(tr('Stimme & Tempo', 'Voice & speed')),
         CardBox(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Text('Sprechtempo'),
+              Text(tr('Sprechtempo', 'Speaking speed')),
               const Spacer(),
-              Text('${s.speed.toStringAsFixed(2)}×', style: const TextStyle(color: C.amber, fontWeight: FontWeight.w700)),
+              Text('${s.speed.toStringAsFixed(2)}×', style: TextStyle(color: C.accent, fontWeight: FontWeight.w700)),
             ]),
             Slider(value: s.speed, min: 0.5, max: 1.5, divisions: 20, onChanged: (v) => setState(() => s.update(() => s.speed = v))),
-            if (Voice.i.germanVoices.isNotEmpty) ...[
+            if (Voice.i.voices.isNotEmpty) ...[
               const SizedBox(height: 4),
               DropdownButtonFormField<String>(
-                initialValue: Voice.i.germanVoices.any((v) => v['name'] == s.voiceName) ? s.voiceName : null,
+                initialValue: Voice.i.voices.any((v) => v['name'] == s.voiceName) ? s.voiceName : null,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Deutsche Stimme', isDense: true),
+                decoration: InputDecoration(labelText: tr('Deutsche Stimme', 'Japanese voice'), isDense: true),
                 items: [
-                  for (final v in Voice.i.germanVoices)
+                  for (final v in Voice.i.voices)
                     DropdownMenuItem(value: v['name'], child: Text('${v['name']}', overflow: TextOverflow.ellipsis)),
                 ],
                 onChanged: (v) async {
@@ -109,26 +110,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
               ),
             ] else
-              const Text('Keine deutsche Stimme gefunden: Installiere in den Android-Einstellungen unter „Sprachausgabe“ Deutsch.',
-                  style: TextStyle(color: C.amber, fontSize: 13)),
+              Text(
+                  tr('Keine deutsche Stimme gefunden: Installiere in den Android-Einstellungen unter „Sprachausgabe“ Deutsch.',
+                      'No Japanese voice found: install Japanese under “Text-to-speech” in Android settings.'),
+                  style: TextStyle(color: C.accent, fontSize: 13)),
             const SizedBox(height: 8),
             Row(children: [
               OutlinedButton.icon(
                 icon: const Icon(Icons.play_arrow),
-                label: const Text('Probe hören'),
-                onPressed: () => Voice.i.say('Hallo, ich bin Lena. Wie war dein Tag heute?'),
+                label: Text(tr('Probe hören', 'Hear a sample')),
+                onPressed: () => Voice.i.say(tr('Hallo, ich bin Lena. Wie war dein Tag heute?', 'こんにちは、ゆきです。今日はどうでしたか。')),
               ),
             ]),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Englische Untertitel standardmäßig'),
+              title: Text(tr('Englische Untertitel standardmäßig', 'English subtitles by default')),
               value: s.showEnglish,
               onChanged: (v) => setState(() => s.update(() => s.showEnglish = v)),
             ),
+            if (lang == Lang.ja)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Show romaji under Japanese'),
+                value: s.showRomaji,
+                onChanged: (v) => setState(() => s.update(() => s.showRomaji = v)),
+              ),
           ]),
         ),
         // ── Offline translation
-        const _Head('Offline-Übersetzung (Englisch → Deutsch)'),
+        _Head(tr('Offline-Übersetzung (Englisch → Deutsch)', 'Offline translation (English → Japanese)')),
         CardBox(
           child: ValueListenableBuilder(
             valueListenable: Translator.i.status,
@@ -137,24 +147,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(switch (st) {
-                  'ready' => 'Sprachpaket installiert (~30 MB)',
-                  'downloading' => 'Wird heruntergeladen…',
-                  'error' => 'Download fehlgeschlagen',
-                  _ => 'Sprachpaket fehlt (~30 MB, einmalig)',
+                  'ready' => tr('Sprachpaket installiert (~30 MB)', 'Language pack installed (~30 MB)'),
+                  'downloading' => tr('Wird heruntergeladen…', 'Downloading…'),
+                  'error' => tr('Download fehlgeschlagen', 'Download failed'),
+                  _ => tr('Sprachpaket fehlt (~30 MB, einmalig)', 'Language pack missing (~30 MB, once)'),
                 }),
               ),
               if (st != 'ready')
                 st == 'downloading'
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : FilledButton(onPressed: () => Translator.i.download(), child: const Text('Laden')),
+                    : FilledButton(onPressed: () => Translator.i.download(), child: Text(tr('Laden', 'Get'))),
             ]),
           ),
         ),
         // ── Offline AI
-        const _Head('Lenas Gehirn: Offline-KI'),
+        _Head(tr('Lenas Gehirn: Offline-KI', 'Yuki\'s brain: offline AI')),
         _brainCard(),
         const SizedBox(height: 24),
-        Center(child: Text('Anruf · ${Content.i.vocab.length} Wörter · ${Content.i.scenarios.length} Szenarien', style: const TextStyle(color: C.muted, fontSize: 12))),
+        Center(child: Text('Anruf · ${Content.i.vocab.length} ${tr('Wörter', 'words')} · ${Content.i.scenarios.length} ${tr('Szenarien', 'scenarios')}', style: const TextStyle(color: C.muted, fontSize: 12))),
       ]),
     );
   }
@@ -166,10 +176,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           final pick = brainModels.firstWhere((m) => m.id == _pick);
           return CardBox(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text(
-                'Ein kleines Sprachmodell läuft komplett auf dem Handy: Lena reagiert dann frei auf das, was du sagst, ohne Internet. '
-                'Ohne Modell antwortet sie mit vorbereiteten Sätzen.',
-                style: TextStyle(color: C.muted, fontSize: 13, height: 1.4),
+              Text(
+                tr(
+                    'Ein kleines Sprachmodell läuft komplett auf dem Handy: Lena reagiert dann frei auf das, was du sagst, ohne Internet. '
+                        'Ohne Modell antwortet sie mit vorbereiteten Sätzen.',
+                    'A small language model runs entirely on the phone, so Yuki can react freely to what you say, without internet. '
+                        'Without a model she uses prepared lines.'),
+                style: const TextStyle(color: C.muted, fontSize: 13, height: 1.4),
               ),
               const SizedBox(height: 12),
               if (installed != null) ...[
@@ -179,12 +192,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Expanded(child: Text('${installed.name} · ${installed.size}', style: const TextStyle(fontWeight: FontWeight.w600))),
                   TextButton(
                     onPressed: st == 'downloading' ? null : () async => {await Brain.i.remove(), setState(() {})},
-                    child: const Text('Entfernen', style: TextStyle(color: C.red)),
+                    child: Text(tr('Entfernen', 'Remove'), style: const TextStyle(color: C.red)),
                   ),
                 ]),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('KI-Antworten verwenden'),
+                  title: Text(tr('KI-Antworten verwenden', 'Use AI replies')),
                   value: Brain.i.enabled,
                   onChanged: (v) async {
                     Brain.i.enabled = v;
@@ -202,7 +215,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         contentPadding: EdgeInsets.zero,
                         value: m.id,
                         title: Text('${m.name} · ${m.size}'),
-                        subtitle: Text(m.blurb, style: const TextStyle(fontSize: 12)),
+                        subtitle: Text(tr(m.blurb, m.blurbEn), style: const TextStyle(fontSize: 12)),
                       ),
                   ]),
                 ),
@@ -210,9 +223,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   TextField(
                     controller: _token,
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Hugging Face Token (für Gemma nötig)',
-                      helperText: 'huggingface.co → Settings → Access Tokens; Gemma-Lizenz vorher akzeptieren',
+                    decoration: InputDecoration(
+                      labelText: tr('Hugging Face Token (für Gemma nötig)', 'Hugging Face token (needed for Gemma)'),
+                      helperText: tr('huggingface.co → Settings → Access Tokens; Gemma-Lizenz vorher akzeptieren',
+                          'huggingface.co → Settings → Access Tokens; accept the Gemma licence first'),
                       isDense: true,
                     ),
                   ),
@@ -222,9 +236,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ValueListenableBuilder(
                     valueListenable: Brain.i.progress,
                     builder: (_, p, _) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('Lade herunter… $p %  (WLAN empfohlen)', style: const TextStyle(fontSize: 13)),
+                      Text('${tr('Lade herunter', 'Downloading')}… $p %  (${tr('WLAN empfohlen', 'Wi-Fi recommended')})', style: const TextStyle(fontSize: 13)),
                       const SizedBox(height: 6),
-                      Bar(p / 100, color: C.amber, height: 6),
+                      Bar(p / 100, height: 6),
                     ]),
                   )
                 else
@@ -232,10 +246,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     width: double.infinity,
                     child: FilledButton.icon(
                       icon: const Icon(Icons.download),
-                      label: Text('${pick.name} herunterladen (${pick.size})'),
+                      label: Text(tr('${pick.name} herunterladen (${pick.size})', 'Download ${pick.name} (${pick.size})')),
                       onPressed: () async {
                         if (pick.needsToken && _token.text.trim().isEmpty) {
-                          _snack('Bitte zuerst einen Hugging Face Token eingeben.');
+                          _snack(tr('Bitte zuerst einen Hugging Face Token eingeben.', 'Please enter a Hugging Face token first.'));
                           return;
                         }
                         Brain.i.hfToken = _token.text.trim();
@@ -243,7 +257,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         final ok = await Brain.i.install(pick);
                         if (mounted) {
                           setState(() {});
-                          _snack(ok ? 'Lena ist jetzt schlauer! 🧠' : 'Fehler: ${Brain.i.error ?? 'unbekannt'}');
+                          _snack(ok
+                              ? tr('Lena ist jetzt schlauer! 🧠', 'Yuki just got smarter! 🧠')
+                              : '${tr('Fehler', 'Error')}: ${Brain.i.error ?? tr('unbekannt', 'unknown')}');
                         }
                       },
                     ),

@@ -1,0 +1,590 @@
+[
+ {
+  "id": "n4_reserve",
+  "level": "N4",
+  "category": "travel",
+  "title": [
+   "電話で予約",
+   "Booking a table by phone"
+  ],
+  "role": "Yuki answers the phone at a restaurant.",
+  "turns": [
+   {
+    "caller": [
+     "お電話ありがとうございます。さくら亭でございます。",
+     "おでんわ ありがとうございます。さくらてい で ございます。",
+     "Thank you for calling Sakura-tei."
+    ],
+    "hint": "Say you would like to make a reservation.",
+    "answer": [
+     "予約をしたいんですが。",
+     "よやく を したい ん です が。",
+     "I'd like to make a reservation."
+    ],
+    "reaction": [
+     "かしこまりました。いつがよろしいですか。",
+     "かしこまりました。いつ が よろしい です か。",
+     "Certainly. When would suit you?"
+    ],
+    "tip": "んですが softens a request and invites a reply."
+   },
+   {
+    "caller": [
+     "お日にちと時間をお願いします。",
+     "おひにち と じかん を おねがいします。",
+     "The date and time, please."
+    ],
+    "hint": "Ask for Friday at seven in the evening.",
+    "answer": [
+     "金曜日の夜七時にお願いします。",
+     "きんようび の よる しちじ に おねがいします。",
+     "Friday at seven in the evening, please."
+    ],
+    "reaction": [
+     "金曜日の七時ですね。何名様ですか。",
+     "きんようび の しちじ です ね。なんめいさま です か。",
+     "Friday at seven. How many people?"
+    ],
+    "tip": "の links the day and the time."
+   },
+   {
+    "caller": [
+     "人数を教えてください。",
+     "にんずう を おしえて ください。",
+     "How many will there be?"
+    ],
+    "hint": "Say three people, and ask for a window seat.",
+    "answer": [
+     "三人です。窓の近くの席はありますか。",
+     "さんにん です。まど の ちかく の せき は あります か。",
+     "Three. Is there a seat near the window?"
+    ],
+    "reaction": [
+     "はい、ご用意できます。",
+     "はい、ごようい できます。",
+     "Yes, we can arrange that."
+    ],
+    "tip": "できます = it is possible."
+   },
+   {
+    "caller": [
+     "お名前とお電話番号をお願いします。",
+     "おなまえ と おでんわばんごう を おねがいします。",
+     "Your name and phone number, please."
+    ],
+    "hint": "Give your name and say you will give the number now.",
+    "answer": [
+     "ミュラーです。番号を言いますね。",
+     "ミュラー です。ばんごう を いいます ね。",
+     "It's Müller. Here's the number."
+    ],
+    "reaction": [
+     "ありがとうございます。お待ちしております。",
+     "ありがとうございます。おまち して おります。",
+     "Thank you. We look forward to seeing you."
+    ],
+    "tip": "お待ちしております is standard closing keigo."
+   }
+  ],
+  "intro": [
+   "今日は電話でレストランを予約しましょう。",
+   "きょう は でんわ で レストラン を よやく しましょう。",
+   "Today let's book a restaurant by phone."
+  ],
+  "outro": [
+   "電話の予約はもう大丈夫ですね。",
+   "でんわ の よやく は もう だいじょうぶ です ね。",
+   "Phone bookings are no problem for you now."
+  ]
+ },
+ {
+  "id": "n4_late",
+  "level": "N4",
+  "category": "work",
+  "title": [
+   "遅刻の連絡",
+   "Calling work when you're late"
+  ],
+  "role": "Yuki plays your boss.",
+  "turns": [
+   {
+    "caller": [
+     "はい、営業部の佐藤です。",
+     "はい、えいぎょうぶ の さとう です。",
+     "Sato, sales department."
+    ],
+    "hint": "Greet and say who you are.",
+    "answer": [
+     "おはようございます。ミュラーです。",
+     "おはようございます。ミュラー です。",
+     "Good morning. This is Müller."
+    ],
+    "reaction": [
+     "ああ、おはよう。どうしましたか。",
+     "ああ、おはよう。どう しました か。",
+     "Ah, morning. What's up?"
+    ],
+    "tip": "Start a work call by naming yourself."
+   },
+   {
+    "caller": [
+     "何かありましたか。",
+     "なにか ありました か。",
+     "Did something happen?"
+    ],
+    "hint": "Explain the train is delayed because of an accident.",
+    "answer": [
+     "事故で電車が遅れています。",
+     "じこ で でんしゃ が おくれて います。",
+     "The train is delayed because of an accident."
+    ],
+    "reaction": [
+     "それは大変ですね。",
+     "それ は たいへん です ね。",
+     "That's a nuisance."
+    ],
+    "tip": "で can give the cause."
+   },
+   {
+    "caller": [
+     "何時ごろ着きそうですか。",
+     "なんじ ごろ つきそう です か。",
+     "About when will you arrive?"
+    ],
+    "hint": "Say you will be about twenty minutes late.",
+    "answer": [
+     "二十分ぐらい遅れそうです。",
+     "にじゅっぷん ぐらい おくれそう です。",
+     "I'll probably be about twenty minutes late."
+    ],
+    "reaction": [
+     "分かりました。会議は十時からです。",
+     "わかりました。かいぎ は じゅうじ から です。",
+     "All right. The meeting starts at ten."
+    ],
+    "tip": "Stem + そう = looks likely."
+   },
+   {
+    "caller": [
+     "会議には間に合いますか。",
+     "かいぎ に は まにあいます か。",
+     "Will you make the meeting?"
+    ],
+    "hint": "Say yes and apologise.",
+    "answer": [
+     "はい、間に合います。申し訳ありません。",
+     "はい、まにあいます。もうしわけ ありません。",
+     "Yes, I will. I'm very sorry."
+    ],
+    "reaction": [
+     "気をつけて来てください。",
+     "き を つけて きて ください。",
+     "Travel safely."
+    ],
+    "tip": "申し訳ありません is a business apology."
+   }
+  ],
+  "intro": [
+   "会社に遅れる時の電話です。私は上司です。",
+   "かいしゃ に おくれる とき の でんわ です。わたし は じょうし です。",
+   "A call to work when you're late. I'm your boss."
+  ],
+  "outro": [
+   "落ち着いて連絡できましたね。",
+   "おちついて れんらく できました ね。",
+   "You handled that calmly."
+  ]
+ },
+ {
+  "id": "n4_lost",
+  "level": "N4",
+  "category": "travel",
+  "title": [
+   "忘れ物",
+   "Lost property"
+  ],
+  "role": "Yuki works at the station office.",
+  "turns": [
+   {
+    "caller": [
+     "はい、どうされましたか。",
+     "はい、どう されました か。",
+     "Yes, how can I help?"
+    ],
+    "hint": "Say you left your bag on the train.",
+    "answer": [
+     "電車に鞄を忘れてしまいました。",
+     "でんしゃ に かばん を わすれて しまいました。",
+     "I left my bag on the train."
+    ],
+    "reaction": [
+     "何時ごろの電車ですか。",
+     "なんじ ごろ の でんしゃ です か。",
+     "Around what time was the train?"
+    ],
+    "tip": "てしまいました adds regret."
+   },
+   {
+    "caller": [
+     "時間を教えてください。",
+     "じかん を おしえて ください。",
+     "Please tell me the time."
+    ],
+    "hint": "Say it was the train around nine.",
+    "answer": [
+     "九時ごろの電車です。",
+     "くじ ごろ の でんしゃ です。",
+     "The train around nine."
+    ],
+    "reaction": [
+     "どんな鞄ですか。",
+     "どんな かばん です か。",
+     "What kind of bag?"
+    ],
+    "tip": "ごろ = around (a time)."
+   },
+   {
+    "caller": [
+     "色と大きさはどうですか。",
+     "いろ と おおきさ は どう です か。",
+     "What colour and size?"
+    ],
+    "hint": "Say it is a small black bag.",
+    "answer": [
+     "黒くて小さい鞄です。",
+     "くろくて ちいさい かばん です。",
+     "A small black bag."
+    ],
+    "reaction": [
+     "中に何が入っていますか。",
+     "なか に なに が はいって います か。",
+     "What is inside?"
+    ],
+    "tip": "くて joins two い-adjectives."
+   },
+   {
+    "caller": [
+     "中の物を教えてください。",
+     "なか の もの を おしえて ください。",
+     "Tell me what's in it."
+    ],
+    "hint": "Say there is a wallet and a book.",
+    "answer": [
+     "財布と本が入っています。",
+     "さいふ と ほん が はいって います。",
+     "There's a wallet and a book in it."
+    ],
+    "reaction": [
+     "ありました。こちらですね。",
+     "ありました。こちら です ね。",
+     "We have it. Here it is."
+    ],
+    "tip": "と lists things."
+   }
+  ],
+  "intro": [
+   "電車に忘れ物をしました。駅員と話しましょう。",
+   "でんしゃ に わすれもの を しました。えきいん と はなしましょう。",
+   "You left something on the train. Let's talk to the station staff."
+  ],
+  "outro": [
+   "鞄が見つかってよかったです。",
+   "かばん が みつかって よかった です。",
+   "I'm glad you got your bag back."
+  ]
+ },
+ {
+  "id": "n4_flat",
+  "level": "N4",
+  "category": "housing",
+  "title": [
+   "部屋を探す",
+   "Flat hunting"
+  ],
+  "role": "Yuki plays an estate agent.",
+  "turns": [
+   {
+    "caller": [
+     "どんなお部屋をお探しですか。",
+     "どんな おへや を おさがし です か。",
+     "What kind of flat are you looking for?"
+    ],
+    "hint": "Say you want a flat near the station.",
+    "answer": [
+     "駅に近い部屋を探しています。",
+     "えき に ちかい へや を さがして います。",
+     "I'm looking for a flat close to the station."
+    ],
+    "reaction": [
+     "家賃はおいくらぐらいがいいですか。",
+     "やちん は おいくら ぐらい が いい です か。",
+     "What sort of rent suits you?"
+    ],
+    "tip": "に近い = close to."
+   },
+   {
+    "caller": [
+     "ご予算を教えてください。",
+     "ごよさん を おしえて ください。",
+     "What's your budget?"
+    ],
+    "hint": "Say up to eighty thousand yen.",
+    "answer": [
+     "八万円までがいいです。",
+     "はちまんえん まで が いい です。",
+     "Up to 80,000 yen would be good."
+    ],
+    "reaction": [
+     "こちらの部屋はいかがですか。七万五千円です。",
+     "こちら の へや は いかが です か。ななまん ごせんえん です。",
+     "How about this one? It's 75,000 yen."
+    ],
+    "tip": "まで = up to."
+   },
+   {
+    "caller": [
+     "何か質問はありますか。",
+     "なにか しつもん は あります か。",
+     "Any questions?"
+    ],
+    "hint": "Ask whether pets are allowed.",
+    "answer": [
+     "ペットを飼ってもいいですか。",
+     "ペット を かって も いい です か。",
+     "May I keep a pet?"
+    ],
+    "reaction": [
+     "すみません、ペットはだめです。",
+     "すみません、ペット は だめ です。",
+     "Sorry, no pets."
+    ],
+    "tip": "てもいいですか asks permission."
+   },
+   {
+    "caller": [
+     "部屋を見に行きますか。",
+     "へや を み に いきます か。",
+     "Would you like to view it?"
+    ],
+    "hint": "Say you want to view it on Saturday.",
+    "answer": [
+     "土曜日に見たいです。",
+     "どようび に みたい です。",
+     "I'd like to see it on Saturday."
+    ],
+    "reaction": [
+     "では、土曜日にご案内します。",
+     "では、どようび に ごあんない します。",
+     "Then I'll show you round on Saturday."
+    ],
+    "tip": "Stem + に行く = go in order to do."
+   }
+  ],
+  "intro": [
+   "不動産屋で部屋を探しましょう。",
+   "ふどうさんや で へや を さがしましょう。",
+   "Let's look for a flat at an estate agent's."
+  ],
+  "outro": [
+   "いい部屋が見つかるといいですね。",
+   "いい へや が みつかる と いい です ね。",
+   "I hope you find a lovely flat."
+  ]
+ },
+ {
+  "id": "n4_clinic",
+  "level": "N4",
+  "category": "medical",
+  "title": [
+   "病院の予約",
+   "Booking the doctor"
+  ],
+  "role": "Yuki plays the clinic receptionist.",
+  "turns": [
+   {
+    "caller": [
+     "はい、みどりクリニックです。",
+     "はい、みどり クリニック です。",
+     "Hello, Midori Clinic."
+    ],
+    "hint": "Say you would like an appointment because your throat hurts.",
+    "answer": [
+     "のどが痛いので、予約したいです。",
+     "のど が いたい ので、よやく したい です。",
+     "My throat hurts, so I'd like an appointment."
+    ],
+    "reaction": [
+     "熱はありますか。",
+     "ねつ は あります か。",
+     "Do you have a fever?"
+    ],
+    "tip": "ので gives a polite reason."
+   },
+   {
+    "caller": [
+     "体の具合を教えてください。",
+     "からだ の ぐあい を おしえて ください。",
+     "Tell me how you're feeling."
+    ],
+    "hint": "Say you have had a fever since last night.",
+    "answer": [
+     "昨日の夜から熱があります。",
+     "きのう の よる から ねつ が あります。",
+     "I've had a fever since last night."
+    ],
+    "reaction": [
+     "今日の午後四時はいかがですか。",
+     "きょう の ごご よじ は いかが です か。",
+     "How about four this afternoon?"
+    ],
+    "tip": "四時 is read よじ."
+   },
+   {
+    "caller": [
+     "そのお時間で大丈夫ですか。",
+     "その おじかん で だいじょうぶ です か。",
+     "Does that time work?"
+    ],
+    "hint": "Say yes, that is fine.",
+    "answer": [
+     "はい、その時間で大丈夫です。",
+     "はい、その じかん で だいじょうぶ です。",
+     "Yes, that time is fine."
+    ],
+    "reaction": [
+     "保険証を持ってきてください。",
+     "ほけんしょう を もって きて ください。",
+     "Please bring your insurance card."
+    ],
+    "tip": "持ってくる = bring."
+   },
+   {
+    "caller": [
+     "ほかに聞きたいことはありますか。",
+     "ほか に ききたい こと は あります か。",
+     "Anything else you want to ask?"
+    ],
+    "hint": "Ask where the clinic is.",
+    "answer": [
+     "病院はどこにありますか。",
+     "びょういん は どこ に あります か。",
+     "Where is the clinic?"
+    ],
+    "reaction": [
+     "駅の南口の隣です。お大事に。",
+     "えき の みなみぐち の となり です。おだいじ に。",
+     "Next to the station's south exit. Take care."
+    ],
+    "tip": "南口 = south exit."
+   }
+  ],
+  "intro": [
+   "病院に電話して、予約しましょう。",
+   "びょういん に でんわ して、よやく しましょう。",
+   "Let's phone a clinic and book."
+  ],
+  "outro": [
+   "予約の電話、とてもよかったです。",
+   "よやく の でんわ、とても よかった です。",
+   "That booking call went really well."
+  ]
+ },
+ {
+  "id": "n4_decline",
+  "level": "N4",
+  "category": "social",
+  "title": [
+   "誘いを断る",
+   "Declining an invitation kindly"
+  ],
+  "role": "Yuki is your friend inviting you out.",
+  "turns": [
+   {
+    "caller": [
+     "今晩、みんなで飲みに行くんですが、一緒にどうですか。",
+     "こんばん、みんな で のみ に いく ん です が、いっしょ に どう です か。",
+     "We're all going for drinks tonight. Want to come?"
+    ],
+    "hint": "Hesitate politely: tonight is a bit difficult.",
+    "answer": [
+     "すみません、今晩はちょっと。",
+     "すみません、こんばん は ちょっと。",
+     "Sorry, tonight's a bit difficult."
+    ],
+    "reaction": [
+     "そうですか。残念です。",
+     "そう です か。ざんねん です。",
+     "I see. What a pity."
+    ],
+    "tip": "Trailing off with ちょっと is a soft no."
+   },
+   {
+    "caller": [
+     "何か予定があるんですか。",
+     "なにか よてい が ある ん です か。",
+     "Do you have plans?"
+    ],
+    "hint": "Say you have an exam tomorrow, so you have to study.",
+    "answer": [
+     "明日試験があるので、勉強しないといけません。",
+     "あした しけん が ある ので、べんきょう しないと いけません。",
+     "I have an exam tomorrow, so I have to study."
+    ],
+    "reaction": [
+     "試験、頑張ってください。",
+     "しけん、がんばって ください。",
+     "Good luck with your exam."
+    ],
+    "tip": "ないといけません = have to."
+   },
+   {
+    "caller": [
+     "じゃあ、今度の週末はどうですか。",
+     "じゃあ、こんど の しゅうまつ は どう です か。",
+     "Then how about next weekend?"
+    ],
+    "hint": "Accept and say you are looking forward to it.",
+    "answer": [
+     "週末なら大丈夫です。楽しみにしています。",
+     "しゅうまつ なら だいじょうぶ です。たのしみ に して います。",
+     "The weekend works. I'm looking forward to it."
+    ],
+    "reaction": [
+     "よかった。また連絡します。",
+     "よかった。また れんらく します。",
+     "Great. I'll be in touch."
+    ],
+    "tip": "なら = if it is."
+   },
+   {
+    "caller": [
+     "何か食べたい物はありますか。",
+     "なにか たべたい もの は あります か。",
+     "Anything you'd like to eat?"
+    ],
+    "hint": "Say anything is fine.",
+    "answer": [
+     "何でもいいですよ。",
+     "なんでも いい です よ。",
+     "Anything's fine."
+    ],
+    "reaction": [
+     "じゃあ、お店を探しておきますね。",
+     "じゃあ、おみせ を さがして おきます ね。",
+     "Then I'll find a place."
+    ],
+    "tip": "ておきます = do in advance."
+   }
+  ],
+  "intro": [
+   "今日は上手に断る練習です。",
+   "きょう は じょうず に ことわる れんしゅう です。",
+   "Today we practise saying no gracefully."
+  ],
+  "outro": [
+   "優しい断り方でしたね。",
+   "やさしい ことわりかた でした ね。",
+   "That was a very kind way to say no."
+  ]
+ }
+]

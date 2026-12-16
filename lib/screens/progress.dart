@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data.dart';
+import '../lang.dart';
 import '../models.dart';
 import '../ui.dart';
 
@@ -20,7 +21,7 @@ class ProgressScreen extends StatelessWidget {
           final minutes = calls.fold<int>(0, (a, c) => a + c.seconds) ~/ 60;
           final next = Curriculum.nextLevel(s.level);
           return ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 32), children: [
-            Text('Fortschritt', style: Theme.of(context).textTheme.headlineLarge),
+            Text(tr('Fortschritt', 'Progress'), style: Theme.of(context).textTheme.headlineLarge),
             const SizedBox(height: 16),
             // ── Level mastery
             CardBox(
@@ -28,16 +29,16 @@ class ProgressScreen extends StatelessWidget {
                 Row(children: [
                   LevelChip(s.level),
                   const SizedBox(width: 10),
-                  Expanded(child: Text('Niveau-Beherrschung', style: Theme.of(context).textTheme.titleMedium)),
+                  Expanded(child: Text(tr('Niveau-Beherrschung', 'Level mastery'), style: Theme.of(context).textTheme.titleMedium)),
                   Text('${(p.mastery * 100).round()} %',
                       style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: C.levelColors[s.level])),
                 ]),
                 const SizedBox(height: 12),
                 Bar(p.mastery, color: C.levelColors[s.level]!, height: 10),
                 const SizedBox(height: 18),
-                _sub('Anrufe', '${p.callsDone} / ${p.callsTarget}', p.calls, '30 %'),
-                _sub('Aussprache (letzte 10)', '${(p.avgAccuracy * 100).round()} % / ${(Curriculum.accuracyTarget * 100).round()} %', p.accuracy, '30 %'),
-                _sub('Wörter gelernt', '${p.wordsLearned} / ${p.wordsTarget}', p.words, '40 %'),
+                _sub(tr('Anrufe', 'Calls'), '${p.callsDone} / ${p.callsTarget}', p.calls, '30 %'),
+                _sub(tr('Aussprache (letzte 10)', 'Pronunciation (last 10)'), '${(p.avgAccuracy * 100).round()} % / ${(Curriculum.accuracyTarget * 100).round()} %', p.accuracy, '30 %'),
+                _sub(tr('Wörter gelernt', 'Words learned'), '${p.wordsLearned} / ${p.wordsTarget}', p.words, '40 %'),
                 if (next != null) ...[
                   const SizedBox(height: 10),
                   if (p.ready)
@@ -45,44 +46,45 @@ class ProgressScreen extends StatelessWidget {
                       width: double.infinity,
                       child: FilledButton.icon(
                         icon: const Icon(Icons.trending_up),
-                        label: Text('Aufsteigen zu $next'),
+                        label: Text(tr('Aufsteigen zu $next', 'Move up to $next')),
                         onPressed: () => _promote(context, next),
                       ),
                     )
                   else
                     Text(_advice(p), style: const TextStyle(color: C.muted, fontSize: 13)),
                 ] else if (p.ready)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 10),
-                    child: Text('C1 gemeistert. Herzlichen Glückwunsch! 🎓', style: TextStyle(color: C.green, fontWeight: FontWeight.w600)),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Text(tr('C1 gemeistert. Herzlichen Glückwunsch! 🎓', 'N4 mastered. おめでとう! 🎓'),
+                        style: const TextStyle(color: C.green, fontWeight: FontWeight.w600)),
                   ),
               ]),
             ),
             const SizedBox(height: 12),
             // ── Headline stats
             Row(children: [
-              _stat('🔥', '${s.streak}', 'Tage in Folge'),
+              _stat('🔥', '${s.streak}', tr('Tage in Folge', 'Day streak')),
               const SizedBox(width: 10),
-              _stat('📞', '${calls.length}', 'Anrufe'),
+              _stat('📞', '${calls.length}', tr('Anrufe', 'Calls')),
               const SizedBox(width: 10),
-              _stat('⏱', '$minutes', 'Minuten'),
+              _stat('⏱', '$minutes', tr('Minuten', 'Minutes')),
             ]),
             const SizedBox(height: 12),
             // ── Accuracy trend
             CardBox(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Label('Aussprache-Genauigkeit'),
+                Label(tr('Aussprache-Genauigkeit', 'Pronunciation accuracy')),
                 const SizedBox(height: 4),
-                const Text('Letzte 30 Anrufe · Ziel 85 %', style: TextStyle(color: C.muted, fontSize: 12.5)),
+                Text(tr('Letzte 30 Anrufe · Ziel 85 %', 'Last 30 calls · goal 85 %'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
                 const SizedBox(height: 16),
-                SizedBox(height: 170, child: calls.length < 2 ? _empty('Nach zwei Anrufen erscheint hier dein Verlauf.') : _AccuracyChart(calls)),
+                SizedBox(height: 170, child: calls.length < 2 ? _empty(tr('Nach zwei Anrufen erscheint hier dein Verlauf.', 'Your trend appears here after two calls.')) : _AccuracyChart(calls)),
               ]),
             ),
             const SizedBox(height: 12),
             // ── Activity heatmap
             CardBox(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Label('Aktivität · 4 Wochen'),
+                Label(tr('Aktivität · 4 Wochen', 'Activity · 4 weeks')),
                 const SizedBox(height: 14),
                 _Activity(calls),
               ]),
@@ -91,16 +93,16 @@ class ProgressScreen extends StatelessWidget {
             // ── Words per level
             CardBox(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Label('Wortschatz nach Niveau'),
+                Label(tr('Wortschatz nach Niveau', 'Vocabulary by level')),
                 const SizedBox(height: 12),
-                for (final l in ['A1', 'A2', ...levels]) _wordRow(l),
+                for (final l in lang.vocabLevels) _wordRow(l),
               ]),
             ),
             const SizedBox(height: 12),
             // ── Categories
             CardBox(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Label('Geübte Situationen'),
+                Label(tr('Geübte Situationen', 'Situations practised')),
                 const SizedBox(height: 12),
                 ..._categories(calls),
               ]),
@@ -109,20 +111,22 @@ class ProgressScreen extends StatelessWidget {
             // ── Journey
             CardBox(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Label('Meilensteine'),
+                Label(tr('Meilensteine', 'Milestones')),
                 const SizedBox(height: 8),
-                for (final l in levels)
+                for (final l in lang.levels)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     leading: LevelChip(l, small: true),
                     title: Text(s.levelReachedAt[l] == null
-                        ? (levels.indexOf(l) <= levels.indexOf(s.level) ? 'Startniveau' : 'noch nicht erreicht')
-                        : 'erreicht am ${_date(DateTime.parse(s.levelReachedAt[l]!))}'),
-                    trailing: levels.indexOf(l) < levels.indexOf(s.level)
+                        ? (lang.levels.indexOf(l) <= lang.levels.indexOf(s.level)
+                            ? tr('Startniveau', 'Starting level')
+                            : tr('noch nicht erreicht', 'not reached yet'))
+                        : '${tr('erreicht am', 'reached on')} ${_date(DateTime.parse(s.levelReachedAt[l]!))}'),
+                    trailing: lang.levels.indexOf(l) < lang.levels.indexOf(s.level)
                         ? const Icon(Icons.check_circle, color: C.green)
                         : l == s.level
-                            ? const Icon(Icons.radio_button_checked, color: C.amber)
+                            ? Icon(Icons.radio_button_checked, color: C.accent)
                             : const Icon(Icons.lock_outline, color: C.muted),
                   ),
               ]),
@@ -131,30 +135,32 @@ class ProgressScreen extends StatelessWidget {
         },
       );
 
-  static String _date(DateTime d) => '${d.day}.${d.month}.${d.year}';
+  static String _date(DateTime d) => tr('${d.day}.${d.month}.${d.year}', '${d.day}/${d.month}/${d.year}');
 
   static String _advice(LevelProgress p) {
     final gaps = <String>[];
-    if (p.calls < 1) gaps.add('${p.callsTarget - p.callsDone} weitere Anrufe');
-    if (p.accuracy < 1) gaps.add('Aussprache auf ${(Curriculum.accuracyTarget * 100).round()} %');
-    if (p.words < 1) gaps.add('${p.wordsTarget - p.wordsLearned} weitere Wörter');
-    return 'Bis zum Aufstieg: ${gaps.join(' · ')}';
+    if (p.calls < 1) gaps.add(tr('${p.callsTarget - p.callsDone} weitere Anrufe', '${p.callsTarget - p.callsDone} more calls'));
+    final goal = (Curriculum.accuracyTarget * 100).round();
+    if (p.accuracy < 1) gaps.add(tr('Aussprache auf $goal %', 'pronunciation at $goal %'));
+    if (p.words < 1) gaps.add(tr('${p.wordsTarget - p.wordsLearned} weitere Wörter', '${p.wordsTarget - p.wordsLearned} more words'));
+    return '${tr('Bis zum Aufstieg', 'To move up')}: ${gaps.join(' · ')}';
   }
 
   static void _promote(BuildContext context, String next) => showDialog(
         context: context,
         builder: (c) => AlertDialog(
           backgroundColor: C.surface,
-          title: Text('Weiter zu $next?'),
-          content: const Text('Lena spricht dann schneller, idiomatischer und mit anspruchsvolleren Themen. Wiederholungen der alten Stufe bleiben dabei.'),
+          title: Text(tr('Weiter zu $next?', 'Move on to $next?')),
+          content: Text(tr('Lena spricht dann schneller, idiomatischer und mit anspruchsvolleren Themen. Wiederholungen der alten Stufe bleiben dabei.',
+              'Yuki will bring harder topics and longer sentences. Calls from the old level still come back for review.')),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c), child: const Text('Noch nicht')),
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('Noch nicht', 'Not yet'))),
             FilledButton(
                 onPressed: () {
                   Curriculum.promote();
                   Navigator.pop(c);
                 },
-                child: const Text('Aufsteigen')),
+                child: Text(tr('Aufsteigen', 'Move up'))),
           ],
         ),
       );
@@ -202,7 +208,7 @@ class ProgressScreen extends StatelessWidget {
   }
 
   static List<Widget> _categories(List<CallRecord> calls) {
-    if (calls.isEmpty) return [const Text('Noch keine Anrufe.', style: TextStyle(color: C.muted))];
+    if (calls.isEmpty) return [Text(tr('Noch keine Anrufe.', 'No calls yet.'), style: const TextStyle(color: C.muted))];
     final counts = <String, int>{};
     for (final c in calls) {
       counts[c.category] = (counts[c.category] ?? 0) + 1;
@@ -214,8 +220,8 @@ class ProgressScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(children: [
-            SizedBox(width: 120, child: Text(categoryLabels[e.key] ?? (e.key == 'smalltalk' ? 'Smalltalk' : e.key), style: const TextStyle(fontSize: 13))),
-            Expanded(child: Bar(e.value / top, color: C.amber, height: 6)),
+            SizedBox(width: 120, child: Text(categoryNames[e.key] ?? e.key, style: const TextStyle(fontSize: 13))),
+            Expanded(child: Bar(e.value / top, height: 6)),
             SizedBox(width: 30, child: Text('${e.value}', textAlign: TextAlign.right, style: const TextStyle(color: C.muted, fontSize: 12.5))),
           ]),
         ),
@@ -279,10 +285,10 @@ class _AccuracyChart extends StatelessWidget {
         LineChartBarData(
           spots: trend,
           isCurved: true,
-          color: C.amber,
+          color: C.accent,
           barWidth: 3,
           dotData: const FlDotData(show: false),
-          belowBarData: BarAreaData(show: true, color: C.amber.withValues(alpha: 0.08)),
+          belowBarData: BarAreaData(show: true, color: C.accent.withValues(alpha: 0.08)),
         ),
       ],
     ));
@@ -302,7 +308,7 @@ class _Activity extends StatelessWidget {
       final d = DateTime(c.start.year, c.start.month, c.start.day).difference(start).inDays;
       if (d >= 0 && d < 28) perDay[d] = (perDay[d] ?? 0) + c.seconds;
     }
-    const wd = ['M', 'D', 'M', 'D', 'F', 'S', 'S'];
+    final wd = lang == Lang.de ? const ['M', 'D', 'M', 'D', 'F', 'S', 'S'] : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
     return Column(children: [
       Row(children: [
         for (var i = 0; i < 7; i++)
@@ -323,7 +329,7 @@ class _Activity extends StatelessWidget {
                       borderRadius: BorderRadius.circular(7),
                       color: perDay[w * 7 + d] == null
                           ? C.surface2
-                          : C.amber.withValues(alpha: (0.3 + (perDay[w * 7 + d]! / 900)).clamp(0.3, 1.0)),
+                          : C.accent.withValues(alpha: (0.3 + (perDay[w * 7 + d]! / 900)).clamp(0.3, 1.0)),
                       border: w * 7 + d == 27 ? Border.all(color: C.text, width: 1.2) : null,
                     ),
                   ),

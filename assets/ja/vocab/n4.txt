@@ -1,0 +1,84 @@
+# ja|kana|en|pos|topic|example|example kana|example en
+予約|よやく|reservation|noun|travel_transport|予約をしたいんですが。|よやく を したいん です が。|I'd like to make a reservation.
+予定|よてい|plan, schedule|noun|time_numbers|週末の予定はありますか。|しゅうまつ の よてい は あります か。|Do you have plans for the weekend?
+約束|やくそく|promise, appointment|noun|social_feelings|友達と約束があります。|ともだち と やくそく が あります。|I have plans with a friend.
+都合|つごう|convenience (timing)|noun|time_numbers|火曜日は都合が悪いです。|かようび は つごう が わるい です。|Tuesday doesn't suit me.
+準備|じゅんび|preparation|noun|daily_life|旅行の準備をしています。|りょこう の じゅんび を して います。|I'm getting ready for the trip.
+経験|けいけん|experience|noun|work|アルバイトの経験があります。|アルバイト の けいけん が あります。|I have part-time job experience.
+趣味|しゅみ|hobby|noun|daily_life|趣味は写真を撮ることです。|しゅみ は しゃしん を とる こと です。|My hobby is taking photos.
+興味|きょうみ|interest|noun|education|日本の文化に興味があります。|にほん の ぶんか に きょうみ が あります。|I'm interested in Japanese culture.
+文化|ぶんか|culture|noun|education|日本の文化を勉強したいです。|にほん の ぶんか を べんきょう したい です。|I want to study Japanese culture.
+歴史|れきし|history|noun|education|この町は歴史があります。|この まち は れきし が あります。|This town has history.
+世界|せかい|world|noun|daily_life|世界を旅行したいです。|せかい を りょこう したい です。|I want to travel the world.
+社会|しゃかい|society|noun|bureaucracy|社会の問題を話します。|しゃかい の もんだい を はなします。|We talk about social issues.
+会議|かいぎ|meeting|noun|work|三時から会議があります。|さんじ から かいぎ が あります。|There's a meeting from three.
+残業|ざんぎょう|overtime|noun|work|今日は残業します。|きょう は ざんぎょう します。|I'm doing overtime today.
+出張|しゅっちょう|business trip|noun|work|来週、大阪へ出張します。|らいしゅう、おおさか へ しゅっちょう します。|I have a business trip to Osaka next week.
+上司|じょうし|boss|noun|work|上司に相談しました。|じょうし に そうだん しました。|I consulted my boss.
+給料|きゅうりょう|salary|noun|work|給料は月末に出ます。|きゅうりょう は げつまつ に でます。|Salary is paid at the end of the month.
+試験|しけん|exam|noun|education|来月、試験があります。|らいげつ、しけん が あります。|There's an exam next month.
+宿題|しゅくだい|homework|noun|education|宿題はもう終わりました。|しゅくだい は もう おわりました。|I've finished my homework.
+質問|しつもん|question|noun|education|質問してもいいですか。|しつもん して も いい です か。|May I ask a question?
+意味|いみ|meaning|noun|education|この言葉の意味は何ですか。|この ことば の いみ は なん です か。|What does this word mean?
+説明|せつめい|explanation|noun|education|もう一度説明してください。|もういちど せつめい して ください。|Please explain it again.
+案内|あんない|guidance|noun|travel_transport|町を案内しましょうか。|まち を あんない しましょう か。|Shall I show you around town?
+交通|こうつう|transport|noun|travel_transport|東京は交通が便利です。|とうきょう は こうつう が べんり です。|Getting around Tokyo is easy.
+事故|じこ|accident|noun|travel_transport|事故で電車が遅れました。|じこ で でんしゃ が おくれました。|The train was late because of an accident.
+乗り換え|のりかえ|transfer (trains)|noun|travel_transport|新宿で乗り換えです。|しんじゅく で のりかえ です。|You change at Shinjuku.
+往復|おうふく|round trip|noun|travel_transport|往復の切符をください。|おうふく の きっぷ を ください。|A return ticket, please.
+荷物|にもつ|luggage, parcel|noun|travel_transport|荷物を預けたいです。|にもつ を あずけたい です。|I'd like to leave my luggage.
+忘れ物|わすれもの|forgotten item|noun|daily_life|電車に忘れ物をしました。|でんしゃ に わすれもの を しました。|I left something on the train.
+受付|うけつけ|reception desk|noun|bureaucracy|受付で名前を言ってください。|うけつけ で なまえ を いって ください。|Say your name at reception.
+住所|じゅうしょ|address|noun|bureaucracy|ここに住所を書いてください。|ここ に じゅうしょ を かいて ください。|Please write your address here.
+手続き|てつづき|procedure|noun|bureaucracy|手続きに時間がかかります。|てつづき に じかん が かかります。|The paperwork takes time.
+家賃|やちん|rent|noun|housing|家賃はいくらですか。|やちん は いくら です か。|How much is the rent?
+引っ越し|ひっこし|moving house|noun|housing|来月、引っ越しします。|らいげつ、ひっこし します。|I'm moving next month.
+冷蔵庫|れいぞうこ|refrigerator|noun|housing|冷蔵庫に牛乳があります。|れいぞうこ に ぎゅうにゅう が あります。|There is milk in the fridge.
+故障|こしょう|breakdown|noun|housing|エアコンが故障しました。|エアコン が こしょう しました。|The air conditioner broke.
+具合|ぐあい|condition (health)|noun|health_medical|体の具合はどうですか。|からだ の ぐあい は どう です か。|How are you feeling?
+怪我|けが|injury|noun|health_medical|足に怪我をしました。|あし に けが を しました。|I hurt my leg.
+お大事に|おだいじに|get well soon|expr|health_medical|どうぞお大事に。|どうぞ おだいじ に。|Please take care.
+値段|ねだん|price|noun|shopping_money|値段を見てから決めます。|ねだん を みて から きめます。|I'll decide after seeing the price.
+割引|わりびき|discount|noun|shopping_money|学生は割引があります。|がくせい は わりびき が あります。|There's a student discount.
+お釣り|おつり|change (money)|noun|shopping_money|お釣りは二百円です。|おつり は にひゃくえん です。|Your change is 200 yen.
+試着|しちゃく|trying on|noun|shopping_money|試着してもいいですか。|しちゃく して も いい です か。|May I try it on?
+決める|きめる|to decide|verb|daily_life|まだ決めていません。|まだ きめて いません。|I haven't decided yet.
+調べる|しらべる|to look up|verb|education|インターネットで調べます。|インターネット で しらべます。|I'll look it up online.
+手伝う|てつだう|to help|verb|social_feelings|少し手伝ってください。|すこし てつだって ください。|Please help me a bit.
+続ける|つづける|to continue|verb|daily_life|勉強を続けたいです。|べんきょう を つづけたい です。|I want to keep studying.
+始める|はじめる|to start|verb|daily_life|去年、テニスを始めました。|きょねん、テニス を はじめました。|I took up tennis last year.
+終わる|おわる|to end|verb|time_numbers|仕事は六時に終わります。|しごと は ろくじ に おわります。|Work ends at six.
+遅れる|おくれる|to be late|verb|time_numbers|十分ぐらい遅れます。|じゅっぷん ぐらい おくれます。|I'll be about ten minutes late.
+間に合う|まにあう|to be in time|verb|time_numbers|次のバスなら間に合います。|つぎ の バス なら まにあいます。|We'll make it on the next bus.
+迷う|まよう|to get lost, to hesitate|verb|travel_transport|道に迷いました。|みち に まよいました。|I got lost.
+探す|さがす|to search|verb|daily_life|アパートを探しています。|アパート を さがして います。|I'm looking for a flat.
+選ぶ|えらぶ|to choose|verb|shopping_money|好きな色を選んでください。|すきな いろ を えらんで ください。|Please choose a colour you like.
+届ける|とどける|to deliver|verb|daily_life|荷物を届けます。|にもつ を とどけます。|I'll deliver the parcel.
+送る|おくる|to send|verb|media_tech|あとでメールを送ります。|あと で メール を おくります。|I'll send an email later.
+借りる|かりる|to borrow, to rent|verb|daily_life|図書館で本を借りました。|としょかん で ほん を かりました。|I borrowed a book from the library.
+返す|かえす|to give back|verb|daily_life|明日、傘を返します。|あした、かさ を かえします。|I'll return the umbrella tomorrow.
+慣れる|なれる|to get used to|verb|daily_life|日本の生活に慣れました。|にほん の せいかつ に なれました。|I've got used to life in Japan.
+頑張る|がんばる|to do one's best|verb|social_feelings|明日も頑張ります。|あした も がんばります。|I'll do my best tomorrow too.
+楽しむ|たのしむ|to enjoy|verb|social_feelings|週末を楽しんでください。|しゅうまつ を たのしんで ください。|Enjoy your weekend.
+心配|しんぱい|worry|adj-na|social_feelings|試験が心配です。|しけん が しんぱい です。|I'm worried about the exam.
+残念|ざんねん|a pity|adj-na|social_feelings|行けなくて残念です。|いけなくて ざんねん です。|It's a shame I can't go.
+必要|ひつよう|necessary|adj-na|function_words|パスポートが必要です。|パスポート が ひつよう です。|You need a passport.
+特別|とくべつ|special|adj-na|daily_life|今日は特別な日です。|きょう は とくべつな ひ です。|Today is a special day.
+丁寧|ていねい|polite, careful|adj-na|social_feelings|丁寧な説明をありがとう。|ていねいな せつめい を ありがとう。|Thanks for the careful explanation.
+大切|たいせつ|important, precious|adj-na|social_feelings|家族は大切です。|かぞく は たいせつ です。|Family is precious.
+嬉しい|うれしい|happy|adj-i|social_feelings|会えて嬉しいです。|あえて うれしい です。|I'm happy we could meet.
+寂しい|さびしい|lonely|adj-i|social_feelings|一人は寂しいです。|ひとり は さびしい です。|Being alone is lonely.
+眠い|ねむい|sleepy|adj-i|health_medical|朝はいつも眠いです。|あさ は いつも ねむい です。|I'm always sleepy in the morning.
+珍しい|めずらしい|rare, unusual|adj-i|daily_life|珍しい花ですね。|めずらしい はな です ね。|What an unusual flower.
+恥ずかしい|はずかしい|embarrassed|adj-i|social_feelings|人の前で話すのは恥ずかしいです。|ひと の まえ で はなす の は はずかしい です。|Speaking in front of people is embarrassing.
+詳しい|くわしい|detailed|adj-i|education|詳しい地図がありますか。|くわしい ちず が あります か。|Do you have a detailed map?
+正しい|ただしい|correct|adj-i|education|その答えは正しいです。|その こたえ は ただしい です。|That answer is correct.
+最近|さいきん|recently|adv|time_numbers|最近、どうですか。|さいきん、どう です か。|How have you been lately?
+必ず|かならず|without fail|adv|function_words|必ず連絡します。|かならず れんらく します。|I'll definitely get in touch.
+やっと|やっと|at last|adv|time_numbers|やっと仕事が終わりました。|やっと しごと が おわりました。|Work is finally over.
+やはり|やはり|as expected, after all|adv|opinion_argument|やはり日本の秋はきれいです。|やはり にほん の あき は きれい です。|Autumn in Japan really is beautiful.
+例えば|たとえば|for example|adv|opinion_argument|例えば、京都はどうですか。|たとえば、きょうと は どう です か。|How about Kyoto, for example?
+なるほど|なるほど|I see|expr|opinion_argument|なるほど、そういうことですか。|なるほど、そういう こと です か。|I see, so that's how it is.
+思う|おもう|to think|verb|opinion_argument|私もそう思います。|わたし も そう おもいます。|I think so too.
+意見|いけん|opinion|noun|opinion_argument|あなたの意見を聞かせてください。|あなた の いけん を きかせて ください。|Let me hear your opinion.
+理由|りゆう|reason|noun|opinion_argument|理由を教えてください。|りゆう を おしえて ください。|Please tell me the reason.

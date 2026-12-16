@@ -71,6 +71,8 @@ flutter:
   assets:
     - assets/vocab/
     - assets/scenarios/
+    - assets/ja/vocab/
+    - assets/ja/scenarios/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

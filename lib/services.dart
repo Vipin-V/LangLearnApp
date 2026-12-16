@@ -12,8 +12,18 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'data.dart';
+import 'lang.dart';
 
-// ───────────────────────── Voice: German TTS + STT ─────────────────────────
+/// Switches content, progress, voice, translator and the daily call to another language.
+Future<void> switchLanguage(Lang to) async {
+  await Content.i.load(to); // first, so no screen ever sees new progress with old words
+  Store.i.setLang(to.code);
+  Translator.i.reset();
+  await Voice.i.useLanguage();
+  await CallAlarm.i.schedule();
+}
+
+// ───────────────────────── Voice: TTS + STT ─────────────────────────
 
 class Voice {
   static final Voice i = Voice._();
@@ -22,34 +32,48 @@ class Voice {
   final FlutterTts _tts = FlutterTts();
   final SpeechToText _stt = SpeechToText();
   bool _sttReady = false;
-  String _sttLocale = 'de_DE';
-  List<Map<String, String>> germanVoices = [];
+  List<LocaleName> _locales = [];
+  List<Map<String, String>> voices = []; // of the active language
   final ValueNotifier<bool> speaking = ValueNotifier(false);
 
   Future<void> init() async {
-    await _tts.setLanguage('de-DE');
     await _tts.awaitSpeakCompletion(true);
     _tts.setStartHandler(() => speaking.value = true);
     _tts.setCompletionHandler(() => speaking.value = false);
     _tts.setCancelHandler(() => speaking.value = false);
     _tts.setErrorHandler((_) => speaking.value = false);
+    await useLanguage();
+  }
+
+  Future<void> useLanguage() async {
+    await _tts.stop();
+    await _tts.setLanguage(lang.tts);
+    voices = [];
     try {
       final all = await _tts.getVoices as List? ?? [];
-      germanVoices = [
+      voices = [
         for (final v in all)
-          if ('${v['locale']}'.toLowerCase().startsWith('de'))
-            {'name': '${v['name']}', 'locale': '${v['locale']}'}
+          if ('${v['locale']}'.toLowerCase().startsWith(lang.code)) {'name': '${v['name']}', 'locale': '${v['locale']}'}
       ];
-      germanVoices.sort((a, b) => a['name']!.compareTo(b['name']!));
+      voices.sort((a, b) => a['name']!.compareTo(b['name']!));
     } catch (_) {}
     await applyVoice();
   }
 
   Future<void> applyVoice() async {
     final name = Store.i.voiceName;
-    final v = germanVoices.where((v) => v['name'] == name).firstOrNull ??
-        germanVoices.where((v) => v['locale']!.toLowerCase().contains('de-de') && !v['name']!.contains('network')).firstOrNull;
+    final v = voices.where((v) => v['name'] == name).firstOrNull ??
+        voices.where((v) => v['locale']!.toLowerCase().contains(lang.tts.toLowerCase()) && !v['name']!.contains('network')).firstOrNull;
     if (v != null) await _tts.setVoice(v);
+  }
+
+  String get _sttLocale {
+    final want = lang.tts.replaceAll('-', '_');
+    String norm(LocaleName l) => l.localeId.toLowerCase().replaceAll('-', '_');
+    return (_locales.where((l) => norm(l) == want.toLowerCase()).firstOrNull ??
+                _locales.where((l) => norm(l).startsWith(lang.code)).firstOrNull)
+            ?.localeId ??
+        want;
   }
 
   /// Android TTS: rate 0.5 is natural speed.
@@ -68,17 +92,12 @@ class Voice {
     if (!(await Permission.microphone.request()).isGranted) return false;
     if (!_sttReady) {
       _sttReady = await _stt.initialize(onError: (_) {}, onStatus: (_) {});
-      if (_sttReady) {
-        final locales = await _stt.locales();
-        final de = locales.where((l) => l.localeId.toLowerCase().replaceAll('-', '_') == 'de_de').firstOrNull ??
-            locales.where((l) => l.localeId.toLowerCase().startsWith('de')).firstOrNull;
-        if (de != null) _sttLocale = de.localeId;
-      }
+      if (_sttReady) _locales = await _stt.locales();
     }
     return _sttReady;
   }
 
-  /// Listens once in German. Calls [onPartial] while the learner talks and
+  /// Listens once in the active language. Calls [onPartial] while the learner talks and
   /// completes with the final transcript ('' if nothing was understood).
   Future<String> listen({void Function(String)? onPartial, void Function(double)? onLevel}) async {
     if (!await ensureMic()) return '';
@@ -118,19 +137,25 @@ class Voice {
   Future<void> cancelListening() => _stt.cancel();
 }
 
-// ───────────────────────── On-device EN → DE translation ─────────────────────────
+// ───────────────────────── On-device translation to and from English ─────────────────────────
 
 class Translator {
   static final Translator i = Translator._();
   Translator._();
 
   final _mgr = OnDeviceTranslatorModelManager();
-  final _tr = OnDeviceTranslator(sourceLanguage: TranslateLanguage.english, targetLanguage: TranslateLanguage.german);
-  final _back = OnDeviceTranslator(sourceLanguage: TranslateLanguage.german, targetLanguage: TranslateLanguage.english);
+  final _translators = <String, OnDeviceTranslator>{};
   final ValueNotifier<String> status = ValueNotifier('unknown'); // unknown|missing|downloading|ready|error
 
+  TranslateLanguage get _target => lang == Lang.ja ? TranslateLanguage.japanese : TranslateLanguage.german;
+
+  OnDeviceTranslator _make(TranslateLanguage from, TranslateLanguage to) => _translators.putIfAbsent(
+      '${from.bcpCode}-${to.bcpCode}', () => OnDeviceTranslator(sourceLanguage: from, targetLanguage: to));
+
+  void reset() => status.value = 'unknown';
+
   Future<bool> ready() async {
-    final ok = await _mgr.isModelDownloaded(TranslateLanguage.german.bcpCode);
+    final ok = await _mgr.isModelDownloaded(_target.bcpCode);
     status.value = ok ? 'ready' : 'missing';
     return ok;
   }
@@ -138,7 +163,7 @@ class Translator {
   Future<bool> download() async {
     status.value = 'downloading';
     try {
-      final ok = await _mgr.downloadModel(TranslateLanguage.german.bcpCode, isWifiRequired: false);
+      final ok = await _mgr.downloadModel(_target.bcpCode, isWifiRequired: false);
       status.value = ok ? 'ready' : 'error';
       return ok;
     } catch (_) {
@@ -147,18 +172,19 @@ class Translator {
     }
   }
 
-  Future<String> toGerman(String english) async {
+  /// English into the language being learned.
+  Future<String> fromEnglish(String english) async {
     if (status.value != 'ready' && !await ready()) {
-      if (!await download()) throw Exception('Übersetzungsmodell konnte nicht geladen werden');
+      if (!await download()) throw Exception(tr('Übersetzungsmodell konnte nicht geladen werden', 'Could not download the translation model'));
     }
-    return _tr.translateText(english.trim());
+    return _make(TranslateLanguage.english, _target).translateText(english.trim());
   }
 
-  /// Subtitles for lines Lena improvises (no-throw; null if unavailable).
-  Future<String?> toEnglish(String german) async {
+  /// Subtitles for lines the caller improvises (no-throw; null if unavailable).
+  Future<String?> toEnglish(String text) async {
     try {
       if (status.value != 'ready' && !await ready()) return null;
-      return await _back.translateText(german.trim());
+      return await _make(_target, TranslateLanguage.english).translateText(text.trim());
     } catch (_) {
       return null;
     }
@@ -187,7 +213,7 @@ class CallAlarm {
       tz.setLocalLocation(tz.getLocation((await FlutterTimezone.getLocalTimezone()).identifier));
     } catch (_) {}
     await plugin.initialize(
-      settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+      settings: const InitializationSettings(android: AndroidInitializationSettings('@drawable/ic_notification')),
       onDidReceiveNotificationResponse: (r) {
         if (r.actionId == 'decline') return;
         onTap?.call(r.actionId == 'answer');
@@ -208,8 +234,8 @@ class CallAlarm {
   NotificationDetails get _details => NotificationDetails(
         android: AndroidNotificationDetails(
           'anruf_call_v1',
-          'Täglicher Anruf',
-          channelDescription: 'Lena ruft dich jeden Abend für dein Deutschtraining an.',
+          tr('Täglicher Anruf', 'Daily call'),
+          channelDescription: tr('Lena ruft dich jeden Abend für dein Deutschtraining an.', 'Yuki calls you every evening for your Japanese practice.'),
           importance: Importance.max,
           priority: Priority.max,
           category: AndroidNotificationCategory.call,
@@ -223,9 +249,9 @@ class CallAlarm {
           enableVibration: true,
           vibrationPattern: Int64List.fromList([0, 1000, 800, 1000, 800, 1000]),
           additionalFlags: Int32List.fromList([4]), // FLAG_INSISTENT: keep ringing
-          actions: const [
-            AndroidNotificationAction('decline', 'Ablehnen', cancelNotification: true),
-            AndroidNotificationAction('answer', 'Annehmen', showsUserInterface: true, cancelNotification: true),
+          actions: [
+            AndroidNotificationAction('decline', tr('Ablehnen', 'Decline'), cancelNotification: true),
+            AndroidNotificationAction('answer', tr('Annehmen', 'Answer'), showsUserInterface: true, cancelNotification: true),
           ],
         ),
       );
@@ -242,8 +268,8 @@ class CallAlarm {
       scheduledDate: at,
       notificationDetails: _details,
       androidScheduleMode: exact ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
-      title: 'Lena 📞',
-      body: 'Eingehender Anruf – dein Deutschtraining',
+      title: '${lang.caller} 📞',
+      body: tr('Eingehender Anruf – dein Deutschtraining', 'Incoming call: your Japanese practice'),
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
@@ -256,8 +282,8 @@ class CallAlarm {
       scheduledDate: at,
       notificationDetails: _details,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      title: 'Lena 📞',
-      body: 'Testanruf',
+      title: '${lang.caller} 📞',
+      body: tr('Testanruf', 'Test call'),
     );
   }
 }

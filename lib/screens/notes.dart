@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data.dart';
+import '../lang.dart';
 import '../models.dart';
 import '../services.dart';
 import '../ui.dart';
@@ -16,20 +17,21 @@ class NotesScreen extends StatelessWidget {
           return Scaffold(
             backgroundColor: Colors.transparent,
             floatingActionButton: FloatingActionButton(
-              backgroundColor: C.amber,
+              backgroundColor: C.accent,
               foregroundColor: C.bg,
               onPressed: () => _edit(context),
               child: const Icon(Icons.add),
             ),
             body: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 96), children: [
-              Text('Notizen', style: Theme.of(context).textTheme.headlineLarge),
+              Text(tr('Notizen', 'Notes'), style: Theme.of(context).textTheme.headlineLarge),
               const SizedBox(height: 4),
-              const Text('Tipp: Im Anruf eine Sprechblase lange drücken, um sie hier zu speichern.', style: TextStyle(color: C.muted, fontSize: 13)),
+              Text(tr('Tipp: Im Anruf eine Sprechblase lange drücken, um sie hier zu speichern.', 'Tip: long-press a speech bubble during a call to save it here.'),
+                  style: const TextStyle(color: C.muted, fontSize: 13)),
               const SizedBox(height: 16),
               if (notes.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.only(top: 60),
-                  child: Center(child: Text('Noch keine Notizen.', style: TextStyle(color: C.muted))),
+                Padding(
+                  padding: const EdgeInsets.only(top: 60),
+                  child: Center(child: Text(tr('Noch keine Notizen.', 'No notes yet.'), style: const TextStyle(color: C.muted))),
                 ),
               for (final n in notes)
                 Dismissible(
@@ -46,7 +48,7 @@ class NotesScreen extends StatelessWidget {
                     child: CardBox(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [
-                          Expanded(child: Text(n.source, style: const TextStyle(color: C.amber, fontSize: 12, fontWeight: FontWeight.w600))),
+                          Expanded(child: Text(n.source, style: TextStyle(color: C.accent, fontSize: 12, fontWeight: FontWeight.w600))),
                           Text('${n.created.day}.${n.created.month}.  ${n.created.hour.toString().padLeft(2, '0')}:${n.created.minute.toString().padLeft(2, '0')}',
                               style: const TextStyle(color: C.muted, fontSize: 12)),
                         ]),
@@ -57,7 +59,8 @@ class NotesScreen extends StatelessWidget {
                             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Expanded(
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  Text('„${n.quoteDe}“', style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 15)),
+                                  Text('„${n.quoteDe}“', locale: lang.locale, style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 15)),
+                                  ...readingLines(n.quoteDe!, size: 12.5),
                                   if (n.quoteEn != null) Text(n.quoteEn!, style: const TextStyle(color: C.muted, fontSize: 13)),
                                 ]),
                               ),
@@ -87,13 +90,13 @@ class NotesScreen extends StatelessWidget {
       builder: (c) => Padding(
         padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(c).viewInsets.bottom),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          TextField(controller: ctl, autofocus: true, minLines: 3, maxLines: 8, decoration: const InputDecoration(hintText: 'Neue Notiz…')),
+          TextField(controller: ctl, autofocus: true, minLines: 3, maxLines: 8, decoration: InputDecoration(hintText: tr('Neue Notiz…', 'New note…'))),
           const SizedBox(height: 12),
-          SizedBox(width: double.infinity, child: FilledButton(onPressed: () => Navigator.pop(c, ctl.text), child: const Text('Speichern'))),
+          SizedBox(width: double.infinity, child: FilledButton(onPressed: () => Navigator.pop(c, ctl.text), child: Text(tr('Speichern', 'Save')))),
         ]),
       ),
     );
     if (text == null || text.trim().isEmpty) return;
-    Store.i.addNote(Note(id: DateTime.now().microsecondsSinceEpoch.toString(), created: DateTime.now(), text: text.trim(), source: 'Eigene Notiz'));
+    Store.i.addNote(Note(id: DateTime.now().microsecondsSinceEpoch.toString(), created: DateTime.now(), text: text.trim(), source: tr('Eigene Notiz', 'My note')));
   }
 }

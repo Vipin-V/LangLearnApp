@@ -5,6 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'ja_content.dart';
+import 'japanese.dart';
+import 'lang.dart';
 import 'models.dart';
 
 // ───────────────────────── Content (bundled assets) ─────────────────────────
@@ -19,41 +22,69 @@ class Content {
   SmallTalk smallTalk = SmallTalk.fallback;
   late VocabIndex index;
 
-  Future<void> load() async {
+  Map<String, Reading> _readings = {};
+
+  /// Kana and English of a Japanese line (or of several lines joined by spaces).
+  Reading? readingOf(String text) {
+    final whole = _readings[text];
+    if (whole != null) return whole;
+    final parts = [for (final p in text.split(' ')) _readings[p]];
+    if (parts.contains(null)) return null;
+    return (kana: parts.map((p) => p!.kana).join(' '), en: parts.map((p) => p!.en).join(' '));
+  }
+
+  /// Loads one language's bundled content and swaps it in once it is complete.
+  Future<void> load([Lang? of]) async {
+    final l = of ?? lang;
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final assets = manifest.listAssets();
+    final ja = JaParser();
+    final words = <VocabEntry>[];
+    final found = <Scenario>[];
+    var talk = SmallTalk.fallback;
 
-    final vocabFiles = assets.where((a) => a.startsWith('assets/vocab/') && a.endsWith('.json')).toList()..sort();
+    final vocabFiles = assets.where((a) => a.startsWith('${l.assets}vocab/')).toList()..sort();
+    // N5 before N4: a word listed in both keeps the easier level.
+    if (l == Lang.ja) vocabFiles.sort((a, b) => b.compareTo(a));
     final seen = <String>{};
     for (final f in vocabFiles) {
       try {
-        for (final e in jsonDecode(await rootBundle.loadString(f)) as List) {
-          final v = VocabEntry.fromJson(e);
-          if (seen.add(v.lemma.toLowerCase())) vocab.add(v);
+        final text = await rootBundle.loadString(f);
+        final entries = l == Lang.ja
+            ? ja.vocab(text, f.split('/').last.split('.').first.toUpperCase())
+            : [for (final e in jsonDecode(text) as List) VocabEntry.fromJson(e)];
+        for (final v in entries) {
+          if (seen.add('${v.lemma.toLowerCase()}|${v.kana}')) words.add(v);
         }
       } catch (e) {
         debugPrint('vocab $f: $e');
       }
     }
-    vocab.sort((a, b) => a.id.compareTo(b.id));
-    byId = {for (final v in vocab) v.id: v};
+    // German ids follow the word list; Japanese keeps file order (ids are hashes).
+    if (l == Lang.de) words.sort((a, b) => a.id.compareTo(b.id));
 
-    for (final f in assets.where((a) => a.startsWith('assets/scenarios/') && a.endsWith('.json'))) {
+    for (final f in assets.where((a) => a.startsWith('${l.assets}scenarios/') && a.endsWith('.json'))) {
       try {
         final data = jsonDecode(await rootBundle.loadString(f));
         if (f.endsWith('smalltalk.json')) {
-          smallTalk = SmallTalk.fromJson(data);
+          talk = l == Lang.ja ? ja.smallTalk(data) : SmallTalk.fromJson(data);
         } else {
           for (final s in data as List) {
-            final sc = Scenario.fromJson(s);
-            if (sc.turns.isNotEmpty) scenarios.add(sc);
+            final sc = l == Lang.ja ? ja.scenario(s) : Scenario.fromJson(s);
+            if (sc.turns.isNotEmpty) found.add(sc);
           }
         }
       } catch (e) {
         debugPrint('scenario $f: $e');
       }
     }
-    index = VocabIndex(vocab);
+
+    vocab = words;
+    byId = {for (final v in words) v.id: v};
+    scenarios = found;
+    smallTalk = talk;
+    _readings = ja.readings;
+    index = VocabIndex(words);
   }
 
   List<VocabEntry> wordsAt(String level) => vocab.where((v) => v.level == level).toList();
@@ -65,8 +96,15 @@ class VocabIndex {
   final Map<String, int> _exact = {};
   final List<MapEntry<String, int>> _stems = [];
 
+  final Map<String, int> _ja = {};
+  int _longestJa = 1;
+
   VocabIndex(List<VocabEntry> vocab) {
     for (final v in vocab) {
+      if (isJapanese(v.lemma)) {
+        _addJa(v);
+        continue;
+      }
       final lemma = Verifier.norm(v.lemma);
       if (lemma.isEmpty || lemma.contains(' ')) continue; // multi-word phrases: skip
       _exact.putIfAbsent(lemma, () => v.id);
@@ -79,7 +117,45 @@ class VocabIndex {
 
   static const _endings = ['', 'e', 'en', 'n', 'er', 'es', 'em', 's', 'st', 't', 'te', 'ten', 'est'];
 
+  /// Dictionary form plus, for verbs and adjectives, the stem that survives conjugation.
+  void _addJa(VocabEntry v) {
+    void add(String key) {
+      // One kana would match almost anywhere; one kanji is specific enough.
+      if (key.length < 2 && !RegExp(r'[\u4e00-\u9fff]').hasMatch(key)) return;
+      _ja.putIfAbsent(key, () => v.id);
+      _longestJa = max(_longestJa, key.length);
+    }
+
+    final word = jaNorm(v.lemma);
+    add(word);
+    if (v.pos == 'verb' || v.pos == 'adj-i') {
+      final cut = word.endsWith('する') ? 2 : 1;
+      if (word.length > cut) add(word.substring(0, word.length - cut));
+    }
+  }
+
+  /// Longest match first, because Japanese has no spaces.
+  Set<int> _findJa(String sentence) {
+    final s = jaNorm(sentence);
+    final out = <int>{};
+    var i = 0;
+    while (i < s.length) {
+      var step = 1;
+      for (var len = min(_longestJa, s.length - i); len > 0; len--) {
+        final hit = _ja[s.substring(i, i + len)];
+        if (hit != null) {
+          out.add(hit);
+          step = len;
+          break;
+        }
+      }
+      i += step;
+    }
+    return out;
+  }
+
   Set<int> find(String sentence) {
+    if (isJapanese(sentence)) return _findJa(sentence);
     final out = <int>{};
     for (final tok in Verifier.tokens(sentence)) {
       int? hit;
@@ -155,8 +231,54 @@ class Verifier {
     return _lev(a, b) / longest <= 0.25;
   }
 
+  /// Whether free speech produced a real sentence.
+  static bool heardEnough(String heard) => isJapanese(heard) ? jaNorm(heard).length >= 3 : tokens(heard).length >= 2;
+
+  /// Japanese is compared character by character, against the written form and the reading.
+  // shortcut: a transcript mixing kanji and kana unlike both forms scores low; a reading dictionary would fix it.
+  static MatchResult _compareJa(String target, String heard, String? kana) {
+    final h = jaNorm(heard);
+    final written = _chars([for (final m in RegExp(r'\d+|.').allMatches(target)) m[0]!], h);
+    if (kana == null) return written;
+    final spoken = _chars(kana.split(' '), h);
+    return spoken.score > written.score ? spoken : written;
+  }
+
+  static MatchResult _chars(List<String> display, String h) {
+    final units = [for (final d in display) jaNorm(d)];
+    final t = units.join();
+    final dp = List.generate(t.length + 1, (_) => List.filled(h.length + 1, 0));
+    for (var i = t.length - 1; i >= 0; i--) {
+      for (var j = h.length - 1; j >= 0; j--) {
+        dp[i][j] = t[i] == h[j] ? dp[i + 1][j + 1] + 1 : max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    final hit = List.filled(t.length, false);
+    var i = 0, j = 0;
+    while (i < t.length && j < h.length) {
+      if (t[i] == h[j]) {
+        hit[i++] = true;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        i++;
+      } else {
+        j++;
+      }
+    }
+    var at = 0;
+    final hits = <bool>[];
+    for (final u in units) {
+      final got = hit.sublist(at, at + u.length).where((x) => x).length;
+      hits.add(got >= u.length * 0.6); // punctuation has length 0 and always counts
+      at += u.length;
+    }
+    final total = t.length + h.length;
+    return MatchResult(total == 0 ? 0 : 2 * dp[0][0] / total, hits, display);
+  }
+
   /// Fuzzy LCS alignment between what should be said and what was heard.
-  static MatchResult compare(String target, String heard) {
+  static MatchResult compare(String target, String heard, {String? kana}) {
+    if (isJapanese(target)) return _compareJa(target, heard, kana);
     final display = target.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
     final t = [for (final w in display) tokens(w).join()];
     final h = tokens(heard);
@@ -206,36 +328,79 @@ class Store extends ChangeNotifier {
   bool dailyCall = true;
   String? voiceName;
   bool showEnglish = false; // show caller subtitles by default
+  bool? romajiChoice; // null until set in settings or a call
+  /// On by default only until the basic hiragana are learned: reading kana is the goal.
+  bool get showRomaji => romajiChoice ?? kanaLearned(kanaChars(katakana: false).take(46)) < 46;
+  set showRomaji(bool v) => romajiChoice = v;
+  Set<String> grammar = {}; // ids of passed grammar lessons
+  Map<String, int> kana = {}; // kana -> correct quiz answers
+  Set<DateTime> _otherDays = {}; // days with a completed call in another language
 
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();
-    level = _p.getString('level') ?? 'B1';
-    levelReachedAt = Map<String, String>.from(jsonDecode(_p.getString('levelReachedAt') ?? '{}'));
-    levelReachedAt.putIfAbsent('B1', () => DateTime.now().toIso8601String());
-    calls = [for (final c in jsonDecode(_p.getString('calls') ?? '[]')) CallRecord.fromJson(c)];
-    notes = [for (final n in jsonDecode(_p.getString('notes') ?? '[]')) Note.fromJson(n)];
-    words = {
-      for (final e in (jsonDecode(_p.getString('words') ?? '{}') as Map).entries) int.parse(e.key): WordState.fromJson(e.value)
-    };
     speed = _p.getDouble('speed') ?? 0.85;
     callHour = _p.getInt('callHour') ?? 19;
     callMinute = _p.getInt('callMinute') ?? 0;
     dailyCall = _p.getBool('dailyCall') ?? true;
-    voiceName = _p.getString('voiceName');
     showEnglish = _p.getBool('showEnglish') ?? false;
+    romajiChoice = _p.getBool('romaji');
+    _read(_p.getString('lang') ?? 'de');
+  }
+
+  /// Switches the language and loads its separate progress.
+  void setLang(String code) {
+    _read(code);
+    _p.setString('lang', lang.code);
+    notifyListeners();
+  }
+
+  /// The level reached in any language, without switching to it.
+  String levelOf(Lang l) => _p.getString('${l.prefix}level') ?? l.levels.first;
+
+  int kanaLearned(Iterable<String> chars) => chars.where((c) => (kana[c] ?? 0) >= kanaGoal).length;
+  static const kanaGoal = 3; // correct quiz answers until a kana counts as learned
+
+  List<CallRecord> _calls(String prefix) =>
+      [for (final c in jsonDecode(_p.getString('${prefix}calls') ?? '[]')) CallRecord.fromJson(c)];
+
+  void _read(String code) {
+    lang = Lang.of(code);
+    final k = lang.prefix;
+    level = _p.getString('${k}level') ?? lang.levels.first;
+    levelReachedAt = Map<String, String>.from(jsonDecode(_p.getString('${k}levelReachedAt') ?? '{}'));
+    levelReachedAt.putIfAbsent(lang.levels.first, () => DateTime.now().toIso8601String());
+    calls = _calls(k);
+    notes = [for (final n in jsonDecode(_p.getString('${k}notes') ?? '[]')) Note.fromJson(n)];
+    words = {
+      for (final e in (jsonDecode(_p.getString('${k}words') ?? '{}') as Map).entries)
+        int.parse(e.key): WordState.fromJson(e.value)
+    };
+    voiceName = _p.getString('${k}voiceName');
+    kana = Map<String, int>.from(jsonDecode(_p.getString('${k}kana') ?? '{}'));
+    grammar = Set<String>.from(jsonDecode(_p.getString('${k}grammar') ?? '[]'));
+    _otherDays = {
+      for (final other in Lang.all)
+        if (other != lang)
+          for (final c in _calls(other.prefix))
+            if (c.completed) _day(c.start)
+    };
   }
 
   void _save() {
-    _p.setString('level', level);
-    _p.setString('levelReachedAt', jsonEncode(levelReachedAt));
-    _p.setString('calls', jsonEncode([for (final c in calls) c.toJson()]));
-    _p.setString('notes', jsonEncode([for (final n in notes) n.toJson()]));
-    _p.setString('words', jsonEncode({for (final e in words.entries) '${e.key}': e.value.toJson()}));
+    final k = lang.prefix;
+    _p.setString('${k}level', level);
+    _p.setString('${k}levelReachedAt', jsonEncode(levelReachedAt));
+    _p.setString('${k}calls', jsonEncode([for (final c in calls) c.toJson()]));
+    _p.setString('${k}notes', jsonEncode([for (final n in notes) n.toJson()]));
+    _p.setString('${k}words', jsonEncode({for (final e in words.entries) '${e.key}': e.value.toJson()}));
+    _p.setString('${k}kana', jsonEncode(kana));
+    if (romajiChoice != null) _p.setBool('romaji', romajiChoice!);
+    _p.setString('${k}grammar', jsonEncode(grammar.toList()));
     _p.setDouble('speed', speed);
     _p.setInt('callHour', callHour);
     _p.setInt('callMinute', callMinute);
     _p.setBool('dailyCall', dailyCall);
-    if (voiceName != null) _p.setString('voiceName', voiceName!);
+    if (voiceName != null) _p.setString('${k}voiceName', voiceName!);
     _p.setBool('showEnglish', showEnglish);
     notifyListeners();
   }
@@ -246,6 +411,21 @@ class Store extends ChangeNotifier {
   }
 
   // ── words
+  static const newPerSession = 8;
+
+  /// Words to review today (at most 20), and new words from the current level to meet.
+  ({List<VocabEntry> due, List<VocabEntry> fresh}) reviewQueue([DateTime? at]) {
+    final now = at ?? DateTime.now();
+    return (
+      due: [for (final v in Content.i.vocab) if (words[v.id]?.isDue(now) ?? false) v].take(20).toList(),
+      fresh: [
+        for (final v in Content.i.vocab)
+          if (v.level == level && words[v.id]?.due == null && !(words[v.id]?.learned ?? false)) v
+      ].take(newPerSession).toList(),
+    );
+  }
+
+  void reviewWord(int id, bool knew) => update(() => word(id).review(knew, DateTime.now()));
   WordState word(int id) => words.putIfAbsent(id, () => WordState());
   void markSeen(Iterable<int> ids) => update(() {
         for (final id in ids) {
@@ -273,8 +453,11 @@ class Store extends ChangeNotifier {
   void deleteNote(String id) => update(() => notes.removeWhere((n) => n.id == id));
 
   // ── streak
+  /// A completed call in any language keeps the streak.
+  Set<DateTime> get _days => {..._otherDays, for (final c in calls) if (c.completed) _day(c.start)};
+
   int get streak {
-    final days = calls.where((c) => c.completed).map((c) => _day(c.start)).toSet();
+    final days = _days;
     var d = _day(DateTime.now());
     if (!days.contains(d)) d = d.subtract(const Duration(days: 1)); // today's call may still be ahead
     var n = 0;
@@ -285,7 +468,7 @@ class Store extends ChangeNotifier {
     return n;
   }
 
-  bool get calledToday => calls.any((c) => c.completed && _day(c.start) == _day(DateTime.now()));
+  bool get calledToday => _days.contains(_day(DateTime.now()));
   static DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);
 }
 
@@ -305,7 +488,6 @@ class LevelProgress {
 }
 
 class Curriculum {
-  static const callsTarget = {'B1': 20, 'B2': 25, 'C1': 30};
   static const accuracyTarget = 0.85;
   static const wordShare = 0.6; // share of a level's word list to learn
 
@@ -317,7 +499,7 @@ class Curriculum {
     final levelWords = Content.i.wordsAt(level).length;
     final wordsTarget = levelWords == 0 ? 300 : (levelWords * wordShare).round();
     final learned = s.learnedCount(level);
-    final ct = callsTarget[level]!;
+    final ct = lang.callsTarget[level]!;
     return LevelProgress(
       level,
       min(1, done.length / ct),
@@ -333,13 +515,13 @@ class Curriculum {
 
   /// 0..1 along the whole B1 → C1 journey.
   static double journey() {
-    final idx = levels.indexOf(Store.i.level);
-    return ((idx + progress(Store.i.level).mastery) / levels.length).clamp(0, 1);
+    final idx = lang.levels.indexOf(Store.i.level);
+    return ((idx + progress(Store.i.level).mastery) / lang.levels.length).clamp(0, 1);
   }
 
   static String? nextLevel(String l) {
-    final i = levels.indexOf(l);
-    return i + 1 < levels.length ? levels[i + 1] : null;
+    final i = lang.levels.indexOf(l);
+    return i + 1 < lang.levels.length ? lang.levels[i + 1] : null;
   }
 
   static void promote() {
@@ -356,6 +538,7 @@ class Curriculum {
   static Scenario? pick({Random? rng}) {
     rng ??= Random();
     final cur = Store.i.level;
+    final levels = lang.levels;
     final idx = levels.indexOf(cur);
     final roll = rng.nextDouble();
     var target = cur;

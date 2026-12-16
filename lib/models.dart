@@ -1,7 +1,7 @@
-// Data models for Anruf. Content (vocab + scenarios) is bundled JSON;
+// Data models for Anruf. Content (vocab + scenarios) is bundled with the app;
 // user progress is persisted by Store.
-
-const levels = ['B1', 'B2', 'C1'];
+// Fields named `de` hold the line in the language being learned (German or Japanese).
+import 'lang.dart';
 
 class Example {
   final String de, en;
@@ -12,6 +12,7 @@ class Example {
 class VocabEntry {
   final int id;
   final String de, lemma, en, ipa, pos, level, topic, notes;
+  final String kana; // Japanese reading, '' for German
   final List<Example> examples;
   const VocabEntry({
     required this.id,
@@ -24,6 +25,7 @@ class VocabEntry {
     required this.topic,
     required this.notes,
     required this.examples,
+    this.kana = '',
   });
 
   factory VocabEntry.fromJson(Map j) => VocabEntry(
@@ -41,7 +43,8 @@ class VocabEntry {
 
   /// What the TTS should say: the display form without the plural suffix
   /// ("der Termin, -e" -> "der Termin").
-  String get spoken => de.split(',').first.trim();
+  /// Japanese words with kanji are spoken from their reading so the voice cannot guess wrong.
+  String get spoken => kana.isNotEmpty && RegExp(r'[\u4e00-\u9fff]').hasMatch(de) ? kana.replaceAll(' ', '') : de.split(',').first.trim();
 }
 
 class Turn {
@@ -138,7 +141,7 @@ class SmallTalk {
   factory SmallTalk.fromJson(Map j) {
     List<String> strs(dynamic l) => [for (final s in (l as List? ?? [])) '$s'];
     return SmallTalk(
-      {for (final l in levels) l: [for (final o in (j[l] as List? ?? [])) Opener.fromJson(o)]},
+      {for (final l in Lang.de.levels) l: [for (final o in (j[l] as List? ?? [])) Opener.fromJson(o)]},
       {for (final e in (j['reactions'] as Map? ?? {}).entries) '${e.key}': strs(e.value)},
       {for (final e in (j['goodbyes'] as Map? ?? {}).entries) '${e.key}': strs(e.value)},
     );
@@ -221,11 +224,41 @@ class WordState {
   int seen; // times heard/seen in calls
   int spoken; // times the learner said it correctly
   DateTime? learnedAt; // set when spoken >= 1 or marked manually
-  WordState({this.seen = 0, this.spoken = 0, this.learnedAt});
+  int box; // spaced-review step: the higher, the longer until the next review
+  DateTime? due; // next review day, null until first reviewed
+  WordState({this.seen = 0, this.spoken = 0, this.learnedAt, this.box = 0, this.due});
   bool get learned => learnedAt != null;
-  Map<String, dynamic> toJson() => {'s': seen, 'p': spoken, 'l': learnedAt?.toIso8601String()};
-  factory WordState.fromJson(Map j) =>
-      WordState(seen: j['s'] ?? 0, spoken: j['p'] ?? 0, learnedAt: j['l'] == null ? null : DateTime.parse(j['l']));
+
+  /// Days until the next review after each successful recall.
+  static const gaps = [1, 3, 7, 14, 30, 60];
+
+  /// A remembered word waits longer each time; a forgotten one starts over tomorrow.
+  void review(bool knew, DateTime now) {
+    final gap = knew ? gaps[box.clamp(0, gaps.length - 1)] : 1;
+    box = knew ? box + 1 : 0;
+    due = DateTime(now.year, now.month, now.day + gap);
+    if (knew) learnedAt ??= now;
+  }
+
+  /// A word learned in a call but never reviewed is due from the next day.
+  bool isDue(DateTime now) {
+    final today = DateTime(now.year, now.month, now.day);
+    if (due != null) return !due!.isAfter(today);
+    return learnedAt != null && learnedAt!.isBefore(today);
+  }
+
+  Map<String, dynamic> toJson() => {
+        's': seen,
+        'p': spoken,
+        'l': learnedAt?.toIso8601String(),
+        if (due != null) ...{'b': box, 'd': due!.toIso8601String()},
+      };
+  factory WordState.fromJson(Map j) => WordState(
+      seen: j['s'] ?? 0,
+      spoken: j['p'] ?? 0,
+      learnedAt: j['l'] == null ? null : DateTime.parse(j['l']),
+      box: j['b'] ?? 0,
+      due: j['d'] == null ? null : DateTime.parse(j['d']));
 }
 
 const categoryLabels = {
@@ -259,3 +292,39 @@ const topicLabels = {
   'function_words': 'Funktionswörter',
   'opinion_argument': 'Meinung & Argumente',
 };
+
+const _categoryLabelsEn = {
+  'medical': 'Health',
+  'daily_life': 'Daily life',
+  'work': 'Work',
+  'housing': 'Housing',
+  'bureaucracy': 'Paperwork',
+  'shopping': 'Shopping',
+  'travel': 'Travel',
+  'social': 'Social',
+  'opinion': 'Opinions',
+  'functions': 'Useful phrases',
+  'smalltalk': 'Small talk',
+};
+
+const _topicLabelsEn = {
+  'daily_life': 'Daily life',
+  'work': 'Work',
+  'health_medical': 'Health',
+  'shopping_money': 'Shopping & money',
+  'travel_transport': 'Travel & transport',
+  'housing': 'Home',
+  'food': 'Food',
+  'social_feelings': 'People & feelings',
+  'bureaucracy': 'Paperwork',
+  'education': 'Education',
+  'media_tech': 'Media & tech',
+  'nature_weather': 'Nature & weather',
+  'time_numbers': 'Time & numbers',
+  'function_words': 'Function words',
+  'opinion_argument': 'Opinions',
+};
+
+/// Labels in the current UI language.
+Map<String, String> get categoryNames => lang == Lang.de ? categoryLabels : _categoryLabelsEn;
+Map<String, String> get topicNames => lang == Lang.de ? topicLabels : _topicLabelsEn;

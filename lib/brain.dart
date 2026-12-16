@@ -4,15 +4,19 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_gemma/flutter_gemma.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'japanese.dart';
+import 'lang.dart';
+
 /// Small on-device language models that run offline on budget phones
 /// (CPU backend, ~0.3–0.6 GB). Lena uses one to react to what the learner
 /// actually said; without a model she falls back to scripted lines.
 class BrainModel {
-  final String id, name, size, url, blurb;
+  final String id, name, size, url, blurb, blurbEn;
   final ModelType type;
   final ModelFileType fileType;
   final bool needsToken;
-  const BrainModel(this.id, this.name, this.size, this.url, this.blurb, this.type, this.fileType, {this.needsToken = false});
+  const BrainModel(this.id, this.name, this.size, this.url, this.blurb, this.type, this.fileType,
+      {required this.blurbEn, this.needsToken = false});
 }
 
 const brainModels = [
@@ -24,6 +28,7 @@ const brainModels = [
     'Empfohlen: läuft auf günstigen Handys, gutes Deutsch, kein Konto nötig.',
     ModelType.qwen3,
     ModelFileType.litertlm,
+    blurbEn: 'Recommended: runs on budget phones, no account needed. Japanese replies are basic.',
   ),
   BrainModel(
     'gemma3_1b',
@@ -33,6 +38,7 @@ const brainModels = [
     'Natürlicheres Deutsch. Braucht einen kostenlosen Hugging-Face-Token (Gemma-Lizenz akzeptieren).',
     ModelType.gemmaIt,
     ModelFileType.task,
+    blurbEn: 'More natural replies. Needs a free Hugging Face token (accept the Gemma licence).',
     needsToken: true,
   ),
   BrainModel(
@@ -43,6 +49,7 @@ const brainModels = [
     'Am leichtesten für sehr schwache Handys, aber einfachere Antworten. Braucht Hugging-Face-Token.',
     ModelType.gemmaIt,
     ModelFileType.task,
+    blurbEn: 'Lightest, for very weak phones, with simpler replies. Needs a Hugging Face token.',
     needsToken: true,
   ),
 ];
@@ -184,42 +191,51 @@ class Brain {
 
   static String? _clean(String raw) {
     var s = raw.replaceAll(RegExp(r'<think>[\s\S]*?</think>', multiLine: true), '').replaceAll(RegExp(r'</?think>'), '');
-    s = s.replaceAll(RegExp(r'^\s*(Lena|Antwort|Answer)\s*:\s*', caseSensitive: false), '');
-    s = s.replaceAll(RegExp(r'[*_#`"“”„]'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
+    s = s.replaceAll(RegExp(r'^\s*(Lena|Yuki|ユキ|ゆき|Antwort|Answer)\s*[:：]\s*', caseSensitive: false), '');
+    s = s.replaceAll(RegExp(r'[*_#`"“”„「」]'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
     // Keep at most 3 sentences so it stays a natural phone turn.
-    final sentences = RegExp(r'[^.!?]+[.!?]?').allMatches(s).map((m) => m.group(0)!.trim()).where((x) => x.isNotEmpty).toList();
-    s = sentences.take(3).join(' ');
-    if (s.length < 3 || RegExp(r'\b(the|you|learner|sentence)\b', caseSensitive: false).hasMatch(s)) return null;
-    return s;
+    final sentences =
+        RegExp(r'[^.!?。！？]+[.!?。！？]?').allMatches(s).map((m) => m.group(0)!.trim()).where((x) => x.isNotEmpty).toList();
+    s = sentences.take(3).join(lang == Lang.ja ? '' : ' ');
+    if (s.length < 3) return null;
+    if (lang == Lang.ja) {
+      // Small models drift into Chinese or English: insist on kana and no Latin words.
+      return isJapanese(s) && RegExp(r'[ぁ-ゖ]').hasMatch(s) && !RegExp(r'[A-Za-z]{3,}').hasMatch(s) ? s : null;
+    }
+    return RegExp(r'\b(the|you|learner|sentence)\b', caseSensitive: false).hasMatch(s) ? null : s;
   }
 
   static const _levelStyle = {
     'B1': 'simple everyday German (CEFR B1): short sentences, common words',
     'B2': 'natural German at CEFR B2: varied connectors, some Konjunktiv II',
     'C1': 'idiomatic, nuanced German at CEFR C1',
+    'N5': 'very simple Japanese (JLPT N5): short です/ます sentences, basic words, no romaji, no English',
+    'N4': 'simple polite Japanese (JLPT N4), no romaji, no English',
   };
 
-  /// Lena's reaction to the learner inside a role-play scenario.
+  /// The caller's reaction to the learner inside a role-play scenario.
   Future<String?> react({
     required String level,
     required String role,
     required String asked,
     required String answer,
     required bool freeSpeech,
-  }) =>
-      _ask('You are Lena, a warm German native speaker on a phone call, helping a learner practise. '
-          'Role-play: $role\n'
-          'You said: "$asked"\n'
-          'The learner answered: "$answer"\n'
-          'Reply ONLY in ${_levelStyle[level]}, in character, max 2 short sentences: react specifically to what the learner said. '
-          'Do not ask a new question.'
-          '${freeSpeech ? ' If the learner made a clear grammar mistake, begin with "Kleiner Tipp:" and the corrected sentence.' : ''}');
+  }) {
+    final de = lang == Lang.de;
+    return _ask('You are ${lang.caller}, a warm ${de ? 'German' : 'Japanese'} native speaker on a phone call, helping a learner practise. '
+        'Role-play: $role\n'
+        'You said: "$asked"\n'
+        'The learner answered: "$answer"\n'
+        'Reply ONLY in ${_levelStyle[level]}, in character, max 2 short sentences: react specifically to what the learner said. '
+        'Do not ask a new question.'
+        '${freeSpeech && de ? ' If the learner made a clear grammar mistake, begin with "Kleiner Tipp:" and the corrected sentence.' : ''}');
+  }
 
   /// Free small talk ("Wie war dein Tag?"): react and ask one follow-up.
-  Future<String?> chat({required String level, required String asked, required String answer, required bool lastRound}) =>
-      _ask('You are Lena, a friendly German woman from Berlin, calling your friend (a German learner) in the evening. Use "du".\n'
-          'You said: "$asked"\n'
-          'Your friend answered: "$answer"\n'
-          'Reply ONLY in ${_levelStyle[level]}, max 2 short sentences: react warmly and specifically to what they said'
-          '${lastRound ? ', then say that now you want to practise something together.' : ', then ask ONE short follow-up question about it.'}');
+  Future<String?> chat({required String level, required String asked, required String answer, required bool lastRound}) => _ask(
+      '${lang == Lang.de ? 'You are Lena, a friendly German woman from Berlin, calling your friend (a German learner) in the evening. Use "du".' : 'You are Yuki, a friendly Japanese woman from Tokyo, calling your friend (a Japanese learner) in the evening. Use polite です/ます.'}\n'
+      'You said: "$asked"\n'
+      'Your friend answered: "$answer"\n'
+      'Reply ONLY in ${_levelStyle[level]}, max 2 short sentences: react warmly and specifically to what they said'
+      '${lastRound ? ', then say that now you want to practise something together.' : ', then ask ONE short follow-up question about it.'}');
 }

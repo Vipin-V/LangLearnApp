@@ -1,0 +1,229 @@
+{
+ "openers": {
+  "N5": [
+   {
+    "line": [
+     "こんばんは、ゆきです。元気ですか。",
+     "こんばんは、ゆき です。げんき です か。",
+     "Good evening, it's Yuki. How are you?"
+    ],
+    "followups": [
+     [
+      "いいですね。今日は何をしましたか。",
+      "いい です ね。きょう は なに を しました か。",
+      "Nice. What did you do today?"
+     ],
+     [
+      "晩ご飯は何を食べましたか。",
+      "ばんごはん は なに を たべました か。",
+      "What did you have for dinner?"
+     ]
+    ]
+   },
+   {
+    "line": [
+     "もしもし。今日はどうでしたか。",
+     "もしもし。きょう は どう でした か。",
+     "Hello. How was your day?"
+    ],
+    "followups": [
+     [
+      "そうですか。仕事は忙しかったですか。",
+      "そう です か。しごと は いそがしかった です か。",
+      "I see. Was work busy?"
+     ],
+     [
+      "明日は何をしますか。",
+      "あした は なに を します か。",
+      "What will you do tomorrow?"
+     ]
+    ]
+   },
+   {
+    "line": [
+     "こんばんは。今日はいい天気でしたね。",
+     "こんばんは。きょう は いい てんき でした ね。",
+     "Good evening. Nice weather today, wasn't it?"
+    ],
+    "followups": [
+     [
+      "外へ行きましたか。",
+      "そと へ いきました か。",
+      "Did you go outside?"
+     ],
+     [
+      "どんな天気が好きですか。",
+      "どんな てんき が すき です か。",
+      "What weather do you like?"
+     ]
+    ]
+   },
+   {
+    "line": [
+     "こんばんは。もう晩ご飯を食べましたか。",
+     "こんばんは。もう ばんごはん を たべました か。",
+     "Evening. Have you had dinner yet?"
+    ],
+    "followups": [
+     [
+      "おいしかったですか。",
+      "おいしかった です か。",
+      "Was it good?"
+     ],
+     [
+      "料理は好きですか。",
+      "りょうり は すき です か。",
+      "Do you like cooking?"
+     ]
+    ]
+   }
+  ],
+  "N4": [
+   {
+    "line": [
+     "こんばんは。最近、調子はどうですか。",
+     "こんばんは。さいきん、ちょうし は どう です か。",
+     "Evening. How have you been lately?"
+    ],
+    "followups": [
+     [
+      "そうなんですね。何かいいことがありましたか。",
+      "そう なん です ね。なにか いい こと が ありました か。",
+      "I see. Has anything good happened?"
+     ],
+     [
+      "週末は何をする予定ですか。",
+      "しゅうまつ は なに を する よてい です か。",
+      "What are your plans for the weekend?"
+     ]
+    ]
+   },
+   {
+    "line": [
+     "お疲れ様です。今日は忙しかったですか。",
+     "おつかれさま です。きょう は いそがしかった です か。",
+     "Hi, long day? Were you busy?"
+    ],
+    "followups": [
+     [
+      "それは大変でしたね。どうやって休みますか。",
+      "それ は たいへん でした ね。どうやって やすみます か。",
+      "That sounds tiring. How do you relax?"
+     ],
+     [
+      "趣味の時間はありましたか。",
+      "しゅみ の じかん は ありました か。",
+      "Did you have time for your hobbies?"
+     ]
+    ]
+   },
+   {
+    "line": [
+     "もしもし。日本語の勉強は進んでいますか。",
+     "もしもし。にほんご の べんきょう は すすんで います か。",
+     "Hello. How is your Japanese coming along?"
+    ],
+    "followups": [
+     [
+      "どんな勉強が楽しいですか。",
+      "どんな べんきょう が たのしい です か。",
+      "Which kind of study do you enjoy?"
+     ],
+     [
+      "一番難しいのは何ですか。",
+      "いちばん むずかしい の は なん です か。",
+      "What is the hardest part?"
+     ]
+    ]
+   }
+  ]
+ },
+ "reactions": {
+  "positive": [
+   [
+    "いいですね！",
+    "いい です ね！",
+    "That's great!"
+   ],
+   [
+    "すごいですね。",
+    "すごい です ね。",
+    "Amazing."
+   ],
+   [
+    "よかったですね。",
+    "よかった です ね。",
+    "Good for you."
+   ]
+  ],
+  "neutral": [
+   [
+    "そうですか。",
+    "そう です か。",
+    "I see."
+   ],
+   [
+    "なるほど。",
+    "なるほど。",
+    "Ah, I see."
+   ],
+   [
+    "分かりました。",
+    "わかりました。",
+    "Got it."
+   ]
+  ],
+  "encourage": [
+   [
+    "よく言えました。",
+    "よく いえました。",
+    "Nicely said."
+   ],
+   [
+    "もう少しゆっくり言ってみましょう。",
+    "もう すこし ゆっくり いって みましょう。",
+    "Let's try saying it a bit more slowly."
+   ]
+  ],
+  "bridge": [
+   [
+    "じゃあ、一緒に練習しましょう。",
+    "じゃあ、いっしょ に れんしゅう しましょう。",
+    "Now let's practise something together."
+   ]
+  ],
+  "ask": [
+   [
+    "今晩は何をしますか。",
+    "こんばん は なに を します か。",
+    "What are you doing tonight?"
+   ]
+  ]
+ },
+ "goodbyes": {
+  "N5": [
+   [
+    "じゃあ、また明日。さようなら。",
+    "じゃあ、また あした。さようなら。",
+    "See you tomorrow. Goodbye."
+   ],
+   [
+    "おやすみなさい。",
+    "おやすみなさい。",
+    "Good night."
+   ]
+  ],
+  "N4": [
+   [
+    "今日もお疲れ様でした。また明日。",
+    "きょう も おつかれさま でした。また あした。",
+    "Good work today. Until tomorrow."
+   ],
+   [
+    "じゃあ、また電話しますね。おやすみなさい。",
+    "じゃあ、また でんわ します ね。おやすみなさい。",
+    "I'll call again. Good night."
+   ]
+  ]
+ }
+}

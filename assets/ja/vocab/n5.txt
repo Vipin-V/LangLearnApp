@@ -1,0 +1,289 @@
+# ja|kana|en|pos|topic|example|example kana|example en
+私|わたし|I|pron|function_words|私は学生です。|わたし は がくせい です。|I am a student.
+あなた|あなた|you|pron|function_words|あなたは先生ですか。|あなた は せんせい です か。|Are you a teacher?
+これ|これ|this one|pron|function_words|これは本です。|これ は ほん です。|This is a book.
+それ|それ|that one (near you)|pron|function_words|それは何ですか。|それ は なん です か。|What is that?
+あれ|あれ|that one over there|pron|function_words|あれは駅です。|あれ は えき です。|That over there is the station.
+どれ|どれ|which one|pron|function_words|どれがいいですか。|どれ が いい です か。|Which one is good?
+ここ|ここ|here|pron|function_words|ここは静かです。|ここ は しずか です。|It is quiet here.
+そこ|そこ|there|pron|function_words|そこに座ってください。|そこ に すわって ください。|Please sit there.
+どこ|どこ|where|pron|function_words|トイレはどこですか。|トイレ は どこ です か。|Where is the toilet?
+誰|だれ|who|pron|function_words|あの人は誰ですか。|あの ひと は だれ です か。|Who is that person?
+何|なに|what|pron|function_words|何を食べますか。|なに を たべます か。|What will you eat?
+いつ|いつ|when|pron|time_numbers|誕生日はいつですか。|たんじょうび は いつ です か。|When is your birthday?
+いくら|いくら|how much|adv|shopping_money|これはいくらですか。|これ は いくら です か。|How much is this?
+どう|どう|how|adv|function_words|日本はどうですか。|にほん は どう です か。|How do you like Japan?
+はい|はい|yes|expr|function_words|はい、そうです。|はい、そう です。|Yes, that's right.
+いいえ|いいえ|no|expr|function_words|いいえ、違います。|いいえ、ちがいます。|No, that's wrong.
+こんにちは|こんにちは|hello|expr|social_feelings|こんにちは、お元気ですか。|こんにちは、おげんき です か。|Hello, how are you?
+こんばんは|こんばんは|good evening|expr|social_feelings|こんばんは、田中さん。|こんばんは、たなか さん。|Good evening, Mr. Tanaka.
+おはようございます|おはようございます|good morning|expr|social_feelings|先生、おはようございます。|せんせい、おはようございます。|Good morning, teacher.
+さようなら|さようなら|goodbye|expr|social_feelings|先生、さようなら。|せんせい、さようなら。|Goodbye, teacher.
+ありがとう|ありがとう|thank you|expr|social_feelings|手伝ってくれてありがとう。|てつだって くれて ありがとう。|Thank you for helping me.
+すみません|すみません|excuse me, sorry|expr|social_feelings|すみません、駅はどこですか。|すみません、えき は どこ です か。|Excuse me, where is the station?
+ごめんなさい|ごめんなさい|I'm sorry|expr|social_feelings|遅くなってごめんなさい。|おそく なって ごめんなさい。|Sorry I'm late.
+お願いします|おねがいします|please|expr|social_feelings|お水をお願いします。|おみず を おねがいします。|Water, please.
+どうぞ|どうぞ|here you are, go ahead|expr|social_feelings|どうぞ、入ってください。|どうぞ、はいって ください。|Please, come in.
+はじめまして|はじめまして|nice to meet you|expr|social_feelings|はじめまして、アンナです。|はじめまして、アンナ です。|Nice to meet you, I'm Anna.
+いただきます|いただきます|said before eating|expr|food|では、いただきます。|では、いただきます。|Well then, let's eat.
+人|ひと|person|noun|social_feelings|あの人は親切です。|あの ひと は しんせつ です。|That person is kind.
+友達|ともだち|friend|noun|social_feelings|友達と映画を見ました。|ともだち と えいが を みました。|I watched a film with a friend.
+家族|かぞく|family|noun|social_feelings|私の家族は四人です。|わたし の かぞく は よにん です。|There are four people in my family.
+父|ちち|my father|noun|social_feelings|父は会社員です。|ちち は かいしゃいん です。|My father is an office worker.
+母|はは|my mother|noun|social_feelings|母は料理が上手です。|はは は りょうり が じょうず です。|My mother is good at cooking.
+兄|あに|my older brother|noun|social_feelings|兄は東京にいます。|あに は とうきょう に います。|My older brother is in Tokyo.
+姉|あね|my older sister|noun|social_feelings|姉は医者です。|あね は いしゃ です。|My older sister is a doctor.
+弟|おとうと|younger brother|noun|social_feelings|弟は十歳です。|おとうと は じゅっさい です。|My younger brother is ten.
+妹|いもうと|younger sister|noun|social_feelings|妹は学生です。|いもうと は がくせい です。|My younger sister is a student.
+子供|こども|child|noun|social_feelings|子供が公園で遊びます。|こども が こうえん で あそびます。|The children play in the park.
+男の人|おとこのひと|man|noun|social_feelings|あの男の人は誰ですか。|あの おとこのひと は だれ です か。|Who is that man?
+女の人|おんなのひと|woman|noun|social_feelings|あの女の人は先生です。|あの おんなのひと は せんせい です。|That woman is a teacher.
+名前|なまえ|name|noun|daily_life|お名前は何ですか。|おなまえ は なん です か。|What is your name?
+先生|せんせい|teacher|noun|education|先生に質問します。|せんせい に しつもん します。|I ask the teacher a question.
+学生|がくせい|student|noun|education|彼は大学の学生です。|かれ は だいがく の がくせい です。|He is a university student.
+学校|がっこう|school|noun|education|学校は八時に始まります。|がっこう は はちじ に はじまります。|School starts at eight.
+大学|だいがく|university|noun|education|大学で日本語を勉強します。|だいがく で にほんご を べんきょう します。|I study Japanese at university.
+会社|かいしゃ|company|noun|work|会社は駅の近くです。|かいしゃ は えき の ちかく です。|The company is near the station.
+会社員|かいしゃいん|office worker|noun|work|私は会社員です。|わたし は かいしゃいん です。|I am an office worker.
+医者|いしゃ|doctor|noun|health_medical|医者に行きました。|いしゃ に いきました。|I went to the doctor.
+仕事|しごと|work, job|noun|work|仕事は楽しいです。|しごと は たのしい です。|My job is fun.
+日本|にほん|Japan|noun|travel_transport|来年、日本へ行きます。|らいねん、にほん へ いきます。|I'm going to Japan next year.
+日本語|にほんご|Japanese language|noun|education|日本語は面白いです。|にほんご は おもしろい です。|Japanese is interesting.
+英語|えいご|English|noun|education|英語を話しますか。|えいご を はなします か。|Do you speak English?
+本|ほん|book|noun|education|本を読むのが好きです。|ほん を よむ の が すき です。|I like reading books.
+新聞|しんぶん|newspaper|noun|media_tech|毎朝、新聞を読みます。|まいあさ、しんぶん を よみます。|I read the newspaper every morning.
+雑誌|ざっし|magazine|noun|media_tech|雑誌を買いました。|ざっし を かいました。|I bought a magazine.
+辞書|じしょ|dictionary|noun|education|辞書を使ってもいいですか。|じしょ を つかって も いい です か。|May I use a dictionary?
+手紙|てがみ|letter|noun|daily_life|母に手紙を書きます。|はは に てがみ を かきます。|I write a letter to my mother.
+写真|しゃしん|photo|noun|media_tech|写真を撮ってもいいですか。|しゃしん を とって も いい です か。|May I take a photo?
+映画|えいが|film|noun|media_tech|週末に映画を見ます。|しゅうまつ に えいが を みます。|I watch a film at the weekend.
+音楽|おんがく|music|noun|media_tech|どんな音楽が好きですか。|どんな おんがく が すき です か。|What kind of music do you like?
+電話|でんわ|telephone|noun|media_tech|あとで電話します。|あと で でんわ します。|I'll call later.
+電話番号|でんわばんごう|phone number|noun|daily_life|電話番号を教えてください。|でんわばんごう を おしえて ください。|Please tell me your phone number.
+テレビ|テレビ|television|noun|media_tech|夜はテレビを見ます。|よる は テレビ を みます。|I watch TV at night.
+パソコン|パソコン|computer|noun|media_tech|パソコンで仕事をします。|パソコン で しごと を します。|I work on a computer.
+机|つくえ|desk|noun|housing|机の上に本があります。|つくえ の うえ に ほん が あります。|There is a book on the desk.
+椅子|いす|chair|noun|housing|この椅子は古いです。|この いす は ふるい です。|This chair is old.
+部屋|へや|room|noun|housing|私の部屋は狭いです。|わたし の へや は せまい です。|My room is small.
+家|いえ|house, home|noun|housing|家に帰ります。|いえ に かえります。|I'm going home.
+窓|まど|window|noun|housing|窓を開けてください。|まど を あけて ください。|Please open the window.
+ドア|ドア|door|noun|housing|ドアを閉めてください。|ドア を しめて ください。|Please close the door.
+トイレ|トイレ|toilet|noun|housing|トイレを借りてもいいですか。|トイレ を かりて も いい です か。|May I use your toilet?
+お風呂|おふろ|bath|noun|housing|寝る前にお風呂に入ります。|ねる まえ に おふろ に はいります。|I take a bath before bed.
+台所|だいどころ|kitchen|noun|housing|台所で料理します。|だいどころ で りょうり します。|I cook in the kitchen.
+鍵|かぎ|key|noun|housing|鍵はどこですか。|かぎ は どこ です か。|Where is the key?
+傘|かさ|umbrella|noun|daily_life|傘を持って行きます。|かさ を もって いきます。|I'll take an umbrella.
+鞄|かばん|bag|noun|daily_life|鞄の中に何がありますか。|かばん の なか に なに が あります か。|What is in the bag?
+財布|さいふ|wallet|noun|shopping_money|財布を忘れました。|さいふ を わすれました。|I forgot my wallet.
+時計|とけい|clock, watch|noun|daily_life|新しい時計を買いました。|あたらしい とけい を かいました。|I bought a new watch.
+靴|くつ|shoes|noun|shopping_money|靴を脱いでください。|くつ を ぬいで ください。|Please take off your shoes.
+服|ふく|clothes|noun|shopping_money|赤い服を着ています。|あかい ふく を きて います。|I'm wearing red clothes.
+お金|おかね|money|noun|shopping_money|お金がありません。|おかね が ありません。|I have no money.
+円|えん|yen|noun|shopping_money|これは百円です。|これ は ひゃくえん です。|This is 100 yen.
+店|みせ|shop|noun|shopping_money|あの店は安いです。|あの みせ は やすい です。|That shop is cheap.
+デパート|デパート|department store|noun|shopping_money|デパートで服を買います。|デパート で ふく を かいます。|I buy clothes at the department store.
+コンビニ|コンビニ|convenience store|noun|shopping_money|コンビニは便利です。|コンビニ は べんり です。|Convenience stores are handy.
+銀行|ぎんこう|bank|noun|bureaucracy|銀行は九時に開きます。|ぎんこう は くじ に あきます。|The bank opens at nine.
+郵便局|ゆうびんきょく|post office|noun|bureaucracy|郵便局で切手を買います。|ゆうびんきょく で きって を かいます。|I buy stamps at the post office.
+切手|きって|stamp|noun|bureaucracy|切手を三枚ください。|きって を さんまい ください。|Three stamps, please.
+病院|びょういん|hospital|noun|health_medical|病院はどこですか。|びょういん は どこ です か。|Where is the hospital?
+図書館|としょかん|library|noun|education|図書館で勉強します。|としょかん で べんきょう します。|I study at the library.
+公園|こうえん|park|noun|nature_weather|公園を散歩します。|こうえん を さんぽ します。|I take a walk in the park.
+駅|えき|station|noun|travel_transport|駅まで歩きます。|えき まで あるきます。|I walk to the station.
+電車|でんしゃ|train|noun|travel_transport|電車で会社へ行きます。|でんしゃ で かいしゃ へ いきます。|I go to work by train.
+地下鉄|ちかてつ|subway|noun|travel_transport|地下鉄は速いです。|ちかてつ は はやい です。|The subway is fast.
+バス|バス|bus|noun|travel_transport|バスを待っています。|バス を まって います。|I'm waiting for the bus.
+タクシー|タクシー|taxi|noun|travel_transport|タクシーを呼んでください。|タクシー を よんで ください。|Please call a taxi.
+車|くるま|car|noun|travel_transport|父の車は白いです。|ちち の くるま は しろい です。|My father's car is white.
+自転車|じてんしゃ|bicycle|noun|travel_transport|自転車で学校へ行きます。|じてんしゃ で がっこう へ いきます。|I cycle to school.
+飛行機|ひこうき|aeroplane|noun|travel_transport|飛行機で大阪へ行きました。|ひこうき で おおさか へ いきました。|I flew to Osaka.
+空港|くうこう|airport|noun|travel_transport|空港までいくらですか。|くうこう まで いくら です か。|How much is it to the airport?
+切符|きっぷ|ticket|noun|travel_transport|切符を二枚ください。|きっぷ を にまい ください。|Two tickets, please.
+ホテル|ホテル|hotel|noun|travel_transport|ホテルを予約しました。|ホテル を よやく しました。|I booked a hotel.
+道|みち|road, way|noun|travel_transport|道を教えてください。|みち を おしえて ください。|Please tell me the way.
+右|みぎ|right|noun|travel_transport|右に曲がってください。|みぎ に まがって ください。|Please turn right.
+左|ひだり|left|noun|travel_transport|左に銀行があります。|ひだり に ぎんこう が あります。|There is a bank on the left.
+前|まえ|front, before|noun|travel_transport|駅の前で会いましょう。|えき の まえ で あいましょう。|Let's meet in front of the station.
+後ろ|うしろ|behind|noun|travel_transport|家の後ろに庭があります。|いえ の うしろ に にわ が あります。|There is a garden behind the house.
+上|うえ|above, on|noun|function_words|椅子の上に猫がいます。|いす の うえ に ねこ が います。|There is a cat on the chair.
+下|した|below, under|noun|function_words|机の下に鞄があります。|つくえ の した に かばん が あります。|The bag is under the desk.
+中|なか|inside|noun|function_words|部屋の中は暖かいです。|へや の なか は あたたかい です。|It is warm inside the room.
+外|そと|outside|noun|function_words|外は寒いです。|そと は さむい です。|It is cold outside.
+隣|となり|next to|noun|function_words|銀行の隣にカフェがあります。|ぎんこう の となり に カフェ が あります。|There is a café next to the bank.
+近く|ちかく|nearby|noun|travel_transport|近くにコンビニはありますか。|ちかく に コンビニ は あります か。|Is there a convenience store nearby?
+食べ物|たべもの|food|noun|food|好きな食べ物は何ですか。|すきな たべもの は なん です か。|What is your favourite food?
+飲み物|のみもの|drink|noun|food|飲み物は何がいいですか。|のみもの は なに が いい です か。|What would you like to drink?
+ご飯|ごはん|rice, meal|noun|food|朝ご飯を食べました。|あさごはん を たべました。|I ate breakfast.
+朝ご飯|あさごはん|breakfast|noun|food|朝ご飯はパンです。|あさごはん は パン です。|Breakfast is bread.
+昼ご飯|ひるごはん|lunch|noun|food|昼ご飯を一緒に食べませんか。|ひるごはん を いっしょ に たべません か。|Shall we have lunch together?
+晩ご飯|ばんごはん|dinner|noun|food|晩ご飯を作ります。|ばんごはん を つくります。|I'm making dinner.
+パン|パン|bread|noun|food|このパンはおいしいです。|この パン は おいしい です。|This bread is tasty.
+肉|にく|meat|noun|food|肉はあまり食べません。|にく は あまり たべません。|I don't eat much meat.
+魚|さかな|fish|noun|food|魚が大好きです。|さかな が だいすき です。|I love fish.
+野菜|やさい|vegetables|noun|food|野菜をたくさん食べます。|やさい を たくさん たべます。|I eat lots of vegetables.
+果物|くだもの|fruit|noun|food|果物を買いました。|くだもの を かいました。|I bought fruit.
+卵|たまご|egg|noun|food|卵を二つください。|たまご を ふたつ ください。|Two eggs, please.
+水|みず|water|noun|food|水を飲みたいです。|みず を のみたい です。|I want to drink water.
+お茶|おちゃ|tea|noun|food|お茶はいかがですか。|おちゃ は いかが です か。|Would you like some tea?
+コーヒー|コーヒー|coffee|noun|food|毎朝コーヒーを飲みます。|まいあさ コーヒー を のみます。|I drink coffee every morning.
+牛乳|ぎゅうにゅう|milk|noun|food|牛乳を一本買います。|ぎゅうにゅう を いっぽん かいます。|I'll buy a bottle of milk.
+お酒|おさけ|alcohol, sake|noun|food|お酒は飲みません。|おさけ は のみません。|I don't drink alcohol.
+寿司|すし|sushi|noun|food|寿司を食べたことがあります。|すし を たべた こと が あります。|I have eaten sushi.
+ラーメン|ラーメン|ramen|noun|food|このラーメンは熱いです。|この ラーメン は あつい です。|This ramen is hot.
+レストラン|レストラン|restaurant|noun|food|いいレストランを知っていますか。|いい レストラン を しって います か。|Do you know a good restaurant?
+カフェ|カフェ|café|noun|food|カフェで休みましょう。|カフェ で やすみましょう。|Let's rest at a café.
+メニュー|メニュー|menu|noun|food|メニューをください。|メニュー を ください。|The menu, please.
+今|いま|now|noun|time_numbers|今、何時ですか。|いま、なんじ です か。|What time is it now?
+今日|きょう|today|noun|time_numbers|今日はいい天気ですね。|きょう は いい てんき です ね。|The weather is nice today.
+明日|あした|tomorrow|noun|time_numbers|明日は休みです。|あした は やすみ です。|Tomorrow is a day off.
+昨日|きのう|yesterday|noun|time_numbers|昨日は忙しかったです。|きのう は いそがしかった です。|I was busy yesterday.
+朝|あさ|morning|noun|time_numbers|朝は六時に起きます。|あさ は ろくじ に おきます。|I get up at six in the morning.
+昼|ひる|noon, daytime|noun|time_numbers|昼は暖かいです。|ひる は あたたかい です。|It is warm during the day.
+夜|よる|night|noun|time_numbers|夜は静かです。|よる は しずか です。|The nights are quiet.
+今晩|こんばん|this evening|noun|time_numbers|今晩は何をしますか。|こんばん は なに を します か。|What are you doing this evening?
+毎日|まいにち|every day|adv|time_numbers|毎日、日本語を勉強します。|まいにち、にほんご を べんきょう します。|I study Japanese every day.
+週末|しゅうまつ|weekend|noun|time_numbers|週末はどうでしたか。|しゅうまつ は どう でした か。|How was your weekend?
+今週|こんしゅう|this week|noun|time_numbers|今週は忙しいです。|こんしゅう は いそがしい です。|I'm busy this week.
+来週|らいしゅう|next week|noun|time_numbers|来週、また会いましょう。|らいしゅう、また あいましょう。|Let's meet again next week.
+月曜日|げつようび|Monday|noun|time_numbers|月曜日は仕事があります。|げつようび は しごと が あります。|I have work on Monday.
+日曜日|にちようび|Sunday|noun|time_numbers|日曜日は何もしません。|にちようび は なにも しません。|I do nothing on Sundays.
+時間|じかん|time|noun|time_numbers|時間がありますか。|じかん が あります か。|Do you have time?
+誕生日|たんじょうび|birthday|noun|social_feelings|お誕生日おめでとう。|おたんじょうび おめでとう。|Happy birthday.
+休み|やすみ|holiday, break|noun|work|夏休みに旅行します。|なつやすみ に りょこう します。|I travel in the summer holidays.
+一|いち|one|num|time_numbers|一から始めましょう。|いち から はじめましょう。|Let's start from one.
+二|に|two|num|time_numbers|二階に住んでいます。|にかい に すんで います。|I live on the second floor.
+三|さん|three|num|time_numbers|三時に会いましょう。|さんじ に あいましょう。|Let's meet at three.
+四|よん|four|num|time_numbers|四人で行きます。|よにん で いきます。|Four of us are going.
+五|ご|five|num|time_numbers|五分待ってください。|ごふん まって ください。|Please wait five minutes.
+六|ろく|six|num|time_numbers|六時に起きました。|ろくじ に おきました。|I got up at six.
+七|なな|seven|num|time_numbers|今、七時です。|いま、しちじ です。|It is seven o'clock now.
+八|はち|eight|num|time_numbers|八百円です。|はっぴゃくえん です。|It's 800 yen.
+九|きゅう|nine|num|time_numbers|九時に寝ます。|くじ に ねます。|I go to bed at nine.
+十|じゅう|ten|num|time_numbers|十分かかります。|じゅっぷん かかります。|It takes ten minutes.
+百|ひゃく|hundred|num|time_numbers|百円玉がありますか。|ひゃくえんだま が あります か。|Do you have a 100-yen coin?
+千|せん|thousand|num|time_numbers|千円でいいです。|せんえん で いい です。|1000 yen is fine.
+万|まん|ten thousand|num|time_numbers|一万円です。|いちまんえん です。|It's 10,000 yen.
+天気|てんき|weather|noun|nature_weather|天気はどうですか。|てんき は どう です か。|How is the weather?
+雨|あめ|rain|noun|nature_weather|雨が降っています。|あめ が ふって います。|It is raining.
+雪|ゆき|snow|noun|nature_weather|雪はきれいです。|ゆき は きれい です。|Snow is beautiful.
+春|はる|spring|noun|nature_weather|春は桜が咲きます。|はる は さくら が さきます。|Cherry blossoms bloom in spring.
+夏|なつ|summer|noun|nature_weather|日本の夏は暑いです。|にほん の なつ は あつい です。|Japanese summers are hot.
+秋|あき|autumn|noun|nature_weather|秋は涼しいです。|あき は すずしい です。|Autumn is cool.
+冬|ふゆ|winter|noun|nature_weather|冬は寒いです。|ふゆ は さむい です。|Winter is cold.
+桜|さくら|cherry blossom|noun|nature_weather|桜を見に行きませんか。|さくら を み に いきません か。|Shall we go and see the cherry blossoms?
+花|はな|flower|noun|nature_weather|花をもらいました。|はな を もらいました。|I received flowers.
+山|やま|mountain|noun|nature_weather|週末に山に登ります。|しゅうまつ に やま に のぼります。|I climb mountains at the weekend.
+川|かわ|river|noun|nature_weather|川の水は冷たいです。|かわ の みず は つめたい です。|The river water is cold.
+海|うみ|sea|noun|nature_weather|夏は海で泳ぎます。|なつ は うみ で およぎます。|In summer I swim in the sea.
+犬|いぬ|dog|noun|nature_weather|犬を飼っています。|いぬ を かって います。|I have a dog.
+猫|ねこ|cat|noun|nature_weather|猫は寝ています。|ねこ は ねて います。|The cat is sleeping.
+頭|あたま|head|noun|health_medical|頭が痛いです。|あたま が いたい です。|I have a headache.
+お腹|おなか|stomach|noun|health_medical|お腹がすきました。|おなか が すきました。|I'm hungry.
+歯|は|tooth|noun|health_medical|歯を磨きます。|は を みがきます。|I brush my teeth.
+目|め|eye|noun|health_medical|目がきれいですね。|め が きれい です ね。|You have beautiful eyes.
+耳|みみ|ear|noun|health_medical|耳が痛いです。|みみ が いたい です。|My ear hurts.
+手|て|hand|noun|health_medical|手を洗ってください。|て を あらって ください。|Please wash your hands.
+足|あし|foot, leg|noun|health_medical|足が疲れました。|あし が つかれました。|My legs are tired.
+薬|くすり|medicine|noun|health_medical|食後に薬を飲みます。|しょくご に くすり を のみます。|I take medicine after meals.
+風邪|かぜ|a cold|noun|health_medical|風邪を引きました。|かぜ を ひきました。|I caught a cold.
+熱|ねつ|fever|noun|health_medical|熱があります。|ねつ が あります。|I have a fever.
+行く|いく|to go|verb|daily_life|明日、京都へ行きます。|あした、きょうと へ いきます。|I'm going to Kyoto tomorrow.
+来る|くる|to come|verb|daily_life|友達がうちに来ます。|ともだち が うち に きます。|A friend is coming to my place.
+帰る|かえる|to go home|verb|daily_life|六時に帰ります。|ろくじ に かえります。|I go home at six.
+食べる|たべる|to eat|verb|food|何を食べたいですか。|なに を たべたい です か。|What do you want to eat?
+飲む|のむ|to drink|verb|food|一緒にお茶を飲みませんか。|いっしょ に おちゃ を のみません か。|Shall we have tea together?
+見る|みる|to see, to watch|verb|daily_life|テレビを見ます。|テレビ を みます。|I watch TV.
+聞く|きく|to listen, to ask|verb|daily_life|音楽を聞きます。|おんがく を ききます。|I listen to music.
+話す|はなす|to speak|verb|social_feelings|日本語で話しましょう。|にほんご で はなしましょう。|Let's speak in Japanese.
+言う|いう|to say|verb|social_feelings|もう一度言ってください。|もういちど いって ください。|Please say it once more.
+読む|よむ|to read|verb|education|本を読みます。|ほん を よみます。|I read a book.
+書く|かく|to write|verb|education|名前を書いてください。|なまえ を かいて ください。|Please write your name.
+買う|かう|to buy|verb|shopping_money|切符を買います。|きっぷ を かいます。|I buy a ticket.
+売る|うる|to sell|verb|shopping_money|あの店は花を売ります。|あの みせ は はな を うります。|That shop sells flowers.
+払う|はらう|to pay|verb|shopping_money|カードで払います。|カード で はらいます。|I'll pay by card.
+起きる|おきる|to get up|verb|daily_life|毎朝七時に起きます。|まいあさ しちじ に おきます。|I get up at seven every morning.
+寝る|ねる|to sleep|verb|daily_life|昨日は早く寝ました。|きのう は はやく ねました。|I went to bed early yesterday.
+働く|はたらく|to work|verb|work|銀行で働いています。|ぎんこう で はたらいて います。|I work at a bank.
+休む|やすむ|to rest|verb|work|今日は少し休みます。|きょう は すこし やすみます。|I'll rest a little today.
+勉強する|べんきょうする|to study|verb|education|毎晩勉強しています。|まいばん べんきょう して います。|I study every night.
+料理する|りょうりする|to cook|verb|food|週末に料理します。|しゅうまつ に りょうり します。|I cook at weekends.
+掃除する|そうじする|to clean|verb|housing|部屋を掃除します。|へや を そうじ します。|I clean the room.
+洗濯する|せんたくする|to do laundry|verb|housing|日曜日に洗濯します。|にちようび に せんたく します。|I do laundry on Sundays.
+買い物|かいもの|shopping|noun|shopping_money|買い物に行きます。|かいもの に いきます。|I'm going shopping.
+旅行|りょこう|travel|noun|travel_transport|旅行が好きです。|りょこう が すき です。|I like travelling.
+散歩|さんぽ|a walk|noun|daily_life|朝の散歩は気持ちがいいです。|あさ の さんぽ は きもち が いい です。|A morning walk feels good.
+歩く|あるく|to walk|verb|travel_transport|公園を歩きます。|こうえん を あるきます。|I walk through the park.
+走る|はしる|to run|verb|daily_life|毎朝走っています。|まいあさ はしって います。|I run every morning.
+泳ぐ|およぐ|to swim|verb|daily_life|泳ぐのが上手ですね。|およぐ の が じょうず です ね。|You're good at swimming.
+遊ぶ|あそぶ|to play, to hang out|verb|social_feelings|友達と遊びます。|ともだち と あそびます。|I hang out with friends.
+会う|あう|to meet|verb|social_feelings|どこで会いますか。|どこ で あいます か。|Where shall we meet?
+待つ|まつ|to wait|verb|daily_life|少し待ってください。|すこし まって ください。|Please wait a moment.
+持つ|もつ|to hold, to have|verb|daily_life|荷物を持ちましょうか。|にもつ を もちましょう か。|Shall I carry your luggage?
+使う|つかう|to use|verb|daily_life|箸を使えますか。|はし を つかえます か。|Can you use chopsticks?
+作る|つくる|to make|verb|food|母はケーキを作ります。|はは は ケーキ を つくります。|My mother makes cakes.
+分かる|わかる|to understand|verb|education|日本語が少し分かります。|にほんご が すこし わかります。|I understand a little Japanese.
+知る|しる|to know|verb|education|その人を知りません。|その ひと を しりません。|I don't know that person.
+忘れる|わすれる|to forget|verb|daily_life|宿題を忘れました。|しゅくだい を わすれました。|I forgot my homework.
+ある|ある|to exist (things)|verb|function_words|駅の前に本屋があります。|えき の まえ に ほんや が あります。|There is a bookshop in front of the station.
+いる|いる|to exist (people, animals)|verb|function_words|教室に学生がいます。|きょうしつ に がくせい が います。|There are students in the classroom.
+する|する|to do|verb|function_words|何をしていますか。|なに を して います か。|What are you doing?
+住む|すむ|to live|verb|housing|大阪に住んでいます。|おおさか に すんで います。|I live in Osaka.
+入る|はいる|to enter|verb|daily_life|喫茶店に入りました。|きっさてん に はいりました。|I went into a coffee shop.
+出る|でる|to leave|verb|daily_life|八時に家を出ます。|はちじ に いえ を でます。|I leave home at eight.
+乗る|のる|to ride, to board|verb|travel_transport|次の電車に乗ります。|つぎ の でんしゃ に のります。|I'll take the next train.
+降りる|おりる|to get off|verb|travel_transport|次の駅で降ります。|つぎ の えき で おります。|I get off at the next station.
+開ける|あける|to open|verb|daily_life|ドアを開けます。|ドア を あけます。|I open the door.
+閉める|しめる|to close|verb|daily_life|窓を閉めました。|まど を しめました。|I closed the window.
+教える|おしえる|to teach, to tell|verb|education|姉は英語を教えています。|あね は えいご を おしえて います。|My sister teaches English.
+習う|ならう|to learn|verb|education|ピアノを習っています。|ピアノ を ならって います。|I'm learning the piano.
+好き|すき|liked|adj-na|social_feelings|私は音楽が好きです。|わたし は おんがく が すき です。|I like music.
+嫌い|きらい|disliked|adj-na|social_feelings|虫が嫌いです。|むし が きらい です。|I dislike insects.
+上手|じょうず|good at|adj-na|education|日本語が上手ですね。|にほんご が じょうず です ね。|Your Japanese is good.
+下手|へた|bad at|adj-na|education|私は歌が下手です。|わたし は うた が へた です。|I'm bad at singing.
+元気|げんき|well, energetic|adj-na|social_feelings|お元気ですか。|おげんき です か。|How are you?
+きれい|きれい|pretty, clean|adj-na|daily_life|この庭はきれいです。|この にわ は きれい です。|This garden is pretty.
+静か|しずか|quiet|adj-na|daily_life|静かな町が好きです。|しずかな まち が すき です。|I like quiet towns.
+便利|べんり|convenient|adj-na|daily_life|このアプリは便利です。|この アプリ は べんり です。|This app is handy.
+有名|ゆうめい|famous|adj-na|daily_life|京都は有名です。|きょうと は ゆうめい です。|Kyoto is famous.
+大丈夫|だいじょうぶ|all right|adj-na|social_feelings|大丈夫ですか。|だいじょうぶ です か。|Are you all right?
+大変|たいへん|tough, awful|adj-na|social_feelings|仕事は大変です。|しごと は たいへん です。|The work is tough.
+暇|ひま|free, not busy|adj-na|time_numbers|今晩は暇ですか。|こんばん は ひま です か。|Are you free tonight?
+いい|いい|good|adj-i|function_words|それはいい考えです。|それ は いい かんがえ です。|That's a good idea.
+悪い|わるい|bad|adj-i|function_words|気分が悪いです。|きぶん が わるい です。|I feel sick.
+大きい|おおきい|big|adj-i|daily_life|大きい犬がいます。|おおきい いぬ が います。|There is a big dog.
+小さい|ちいさい|small|adj-i|daily_life|小さい部屋です。|ちいさい へや です。|It's a small room.
+新しい|あたらしい|new|adj-i|daily_life|新しい靴を買いました。|あたらしい くつ を かいました。|I bought new shoes.
+古い|ふるい|old|adj-i|daily_life|古いお寺を見ました。|ふるい おてら を みました。|I saw an old temple.
+高い|たかい|expensive, high|adj-i|shopping_money|これは少し高いです。|これ は すこし たかい です。|This is a bit expensive.
+安い|やすい|cheap|adj-i|shopping_money|安くておいしいです。|やすくて おいしい です。|It's cheap and tasty.
+暑い|あつい|hot (weather)|adj-i|nature_weather|今日は暑いですね。|きょう は あつい です ね。|It's hot today.
+寒い|さむい|cold (weather)|adj-i|nature_weather|朝はとても寒いです。|あさ は とても さむい です。|Mornings are very cold.
+暖かい|あたたかい|warm|adj-i|nature_weather|春は暖かいです。|はる は あたたかい です。|Spring is warm.
+おいしい|おいしい|tasty|adj-i|food|この寿司はおいしいです。|この すし は おいしい です。|This sushi is delicious.
+楽しい|たのしい|fun|adj-i|social_feelings|旅行は楽しかったです。|りょこう は たのしかった です。|The trip was fun.
+面白い|おもしろい|interesting, funny|adj-i|social_feelings|この映画は面白いです。|この えいが は おもしろい です。|This film is interesting.
+忙しい|いそがしい|busy|adj-i|work|今日は忙しいです。|きょう は いそがしい です。|I'm busy today.
+難しい|むずかしい|difficult|adj-i|education|漢字は難しいです。|かんじ は むずかしい です。|Kanji are difficult.
+易しい|やさしい|easy|adj-i|education|この問題は易しいです。|この もんだい は やさしい です。|This question is easy.
+長い|ながい|long|adj-i|daily_life|長い一日でした。|ながい いちにち でした。|It was a long day.
+短い|みじかい|short|adj-i|daily_life|髪が短くなりました。|かみ が みじかく なりました。|My hair got shorter.
+遠い|とおい|far|adj-i|travel_transport|駅は遠いですか。|えき は とおい です か。|Is the station far?
+近い|ちかい|near|adj-i|travel_transport|学校は家から近いです。|がっこう は いえ から ちかい です。|School is close to home.
+速い|はやい|fast|adj-i|travel_transport|新幹線はとても速いです。|しんかんせん は とても はやい です。|The bullet train is very fast.
+遅い|おそい|slow, late|adj-i|time_numbers|もう遅いですから、帰ります。|もう おそい です から、かえります。|It's late, so I'm going home.
+痛い|いたい|painful|adj-i|health_medical|のどが痛いです。|のど が いたい です。|My throat hurts.
+欲しい|ほしい|wanted|adj-i|shopping_money|新しい鞄が欲しいです。|あたらしい かばん が ほしい です。|I want a new bag.
+とても|とても|very|adv|function_words|とても楽しかったです。|とても たのしかった です。|It was great fun.
+少し|すこし|a little|adv|function_words|少しだけ食べます。|すこし だけ たべます。|I'll eat just a little.
+たくさん|たくさん|a lot|adv|function_words|写真をたくさん撮りました。|しゃしん を たくさん とりました。|I took lots of photos.
+いつも|いつも|always|adv|time_numbers|いつも歩いて行きます。|いつも あるいて いきます。|I always walk there.
+時々|ときどき|sometimes|adv|time_numbers|時々映画を見ます。|ときどき えいが を みます。|I sometimes watch films.
+もう一度|もういちど|once more|adv|function_words|もう一度お願いします。|もういちど おねがいします。|Once more, please.
+ゆっくり|ゆっくり|slowly|adv|function_words|ゆっくり話してください。|ゆっくり はなして ください。|Please speak slowly.
+まだ|まだ|still, not yet|adv|time_numbers|まだ食べていません。|まだ たべて いません。|I haven't eaten yet.
+もう|もう|already|adv|time_numbers|もう帰りましたか。|もう かえりました か。|Have you gone home already?
+一緒に|いっしょに|together|adv|social_feelings|一緒に行きましょう。|いっしょ に いきましょう。|Let's go together.
+そして|そして|and then|expr|function_words|起きて、そして走ります。|おきて、そして はしります。|I get up and then run.
+でも|でも|but|expr|function_words|高いです。でも、いいです。|たかい です。でも、いい です。|It's expensive. But it's good.
+だから|だから|so|expr|function_words|雨です。だから、行きません。|あめ です。だから、いきません。|It's raining, so I won't go.
+よろしくお願いします|よろしくおねがいします|pleased to meet you|expr|social_feelings|どうぞよろしくお願いします。|どうぞ よろしく おねがいします。|I look forward to knowing you.

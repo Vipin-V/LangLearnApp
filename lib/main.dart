@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'brain.dart';
 import 'data.dart';
+import 'lang.dart';
 import 'screens/call.dart';
 import 'screens/notes.dart';
 import 'screens/progress.dart';
@@ -43,6 +44,8 @@ class AnrufApp extends StatefulWidget {
 }
 
 class _AnrufAppState extends State<AnrufApp> {
+  final _themes = <String, ThemeData>{};
+
   @override
   void initState() {
     super.initState();
@@ -50,12 +53,15 @@ class _AnrufAppState extends State<AnrufApp> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'Anruf',
-        debugShowCheckedModeBanner: false,
-        navigatorKey: navKey,
-        theme: buildTheme(),
-        home: const HomeShell(),
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Store.i,
+        builder: (context, _) => MaterialApp(
+          title: 'Anruf',
+          debugShowCheckedModeBanner: false,
+          navigatorKey: navKey,
+          theme: _themes[lang.code] ??= buildTheme(), // recoloured when the language changes
+          home: const HomeShell(),
+        ),
       );
 }
 
@@ -70,17 +76,26 @@ class _HomeShellState extends State<HomeShell> {
   static const pages = [TodayScreen(), VocabScreen(), ProgressScreen(), NotesScreen()];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(child: IndexedStack(index: tab, children: pages)),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: tab,
-          onDestinationSelected: (i) => setState(() => tab = i),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.call_outlined), selectedIcon: Icon(Icons.call), label: 'Heute'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Wörter'),
-            NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Fortschritt'),
-            NavigationDestination(icon: Icon(Icons.edit_note_outlined), selectedIcon: Icon(Icons.edit_note), label: 'Notizen'),
-          ],
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Store.i,
+        builder: (context, _) => Scaffold(
+          body: SafeArea(
+            // A new key per language rebuilds every page (dropping filters and search) with a soft fade.
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 350),
+              child: IndexedStack(key: ValueKey(lang.code), index: tab, children: pages),
+            ),
+          ),
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: tab,
+            onDestinationSelected: (i) => setState(() => tab = i),
+            destinations: [
+              NavigationDestination(icon: const Icon(Icons.call_outlined), selectedIcon: const Icon(Icons.call), label: tr('Heute', 'Today')),
+              NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: tr('Wörter', 'Words')),
+              NavigationDestination(icon: const Icon(Icons.insights_outlined), selectedIcon: const Icon(Icons.insights), label: tr('Fortschritt', 'Progress')),
+              NavigationDestination(icon: const Icon(Icons.edit_note_outlined), selectedIcon: const Icon(Icons.edit_note), label: tr('Notizen', 'Notes')),
+            ],
+          ),
         ),
       );
 }
